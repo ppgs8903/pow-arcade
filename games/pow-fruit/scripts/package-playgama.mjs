@@ -32,9 +32,9 @@ const gameZip = join(out, "game.zip");
 execSync(`zip -qr "${gameZip}" .`, { cwd: dist });
 
 /* ---------- media ---------- */
-const coverSrc = join(root, "platforms/crazygames/assets");
+const coverSrc = join(root, "platforms/playgama/assets");
 mkdirSync(join(out, "covers"), { recursive: true });
-for (const f of ["cover-800x800.png", "cover-800x1200.png", "cover-1920x1080.png"]) {
+for (const f of ["cover-square-800x800.png", "cover-portrait-1080x1920.png", "cover-landscape-1920x1080.png"]) {
   cpSync(join(coverSrc, f), join(out, "covers", f));
 }
 mkdirSync(join(out, "screenshots"), { recursive: true });
@@ -94,7 +94,7 @@ ${listing.description}
 ${listing.howToPlay}
 
 ## Media
-- Covers: covers/cover-800x800.png（方形）、covers/cover-800x1200.png（竖版）、covers/cover-1920x1080.png（横版）
+- Covers: covers/cover-square-800x800.png（方形）、covers/cover-portrait-1080x1920.png（竖版）、covers/cover-landscape-1920x1080.png（横版）
 - Icon: icon-512.png
 - Screenshots: screenshots/screenshot-home.png、screenshot-gameplay.png、screenshot-endless.png
 - Video: games/pow-fruit/docs/assets/promo.mp4（可选）

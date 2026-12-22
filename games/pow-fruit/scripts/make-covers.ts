@@ -20,7 +20,7 @@ g.localStorage = { getItem: () => null, setItem() {} };
 const { Renderer } = await import("../src/game/renderer");
 const { C } = await import("../src/game/constants");
 
-function cover(w: number, h: number, file: string) {
+function cover(w: number, h: number, file: string, playgamaFile?: string) {
   const canvas: any = createCanvas(w, h);
   const ctx = canvas.getContext("2d");
   const r: any = new Renderer(ctx);
@@ -66,7 +66,14 @@ function cover(w: number, h: number, file: string) {
   mkdirSync(join(process.cwd(), "platforms/crazygames/assets"), { recursive: true });
   writeFileSync(out, canvas.toBuffer("image/png"));
   console.log("wrote", out, `${w}x${h}`);
+  if (playgamaFile) {
+    const pgOut = join(process.cwd(), "platforms/playgama/assets", playgamaFile);
+    mkdirSync(join(process.cwd(), "platforms/playgama/assets"), { recursive: true });
+    writeFileSync(pgOut, canvas.toBuffer("image/png"));
+    console.log("wrote", pgOut, `${w}x${h}`);
+  }
 }
-cover(1920, 1080, "cover-1920x1080.png");
+cover(1920, 1080, "cover-1920x1080.png", "cover-landscape-1920x1080.png");
 cover(800, 1200, "cover-800x1200.png");
-cover(800, 800, "cover-800x800.png");
+cover(800, 800, "cover-800x800.png", "cover-square-800x800.png");
+cover(1080, 1920, "cover-1080x1920.png", "cover-portrait-1080x1920.png");
