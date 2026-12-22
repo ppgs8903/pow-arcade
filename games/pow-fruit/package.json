@@ -1,0 +1,44 @@
+{
+  "name": "@pow-arcade/pow-fruit",
+  "private": true,
+  "version": "2.4.0",
+  "type": "module",
+  "description": "POW! FRUIT \u2014 punch-the-fruit arcade mini game. Standalone builds for web, Reddit (Devvit) and YouTube Playables.",
+  "license": "MIT",
+  "main": "./src/GameApp.tsx",
+  "exports": {
+    ".": "./src/GameApp.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "build": "vite build --config vite.config.ts --mode web && node -e \"require('fs').renameSync('dist/game.html','dist/index.html')\"",
+    "build:reddit": "vite build --config vite.config.ts --mode reddit && node -e \"require('fs').renameSync('dist-reddit/game.html','dist-reddit/index.html')\"",
+    "build:youtube": "vite build --config vite.config.ts --mode youtube && node -e \"require('fs').renameSync('dist-youtube/game.html','dist-youtube/index.html')\"",
+    "build:single": "node scripts/build-single.mjs",
+    "package:reddit": "node scripts/package-reddit.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "i18n:extract": "i18next-cli extract",
+    "i18n:status": "i18next-cli status",
+    "media:promo": "esbuild scripts/record-promo.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.record-promo.bundle.mjs && node scripts/.record-promo.bundle.mjs",
+    "media:og": "esbuild scripts/make-og.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-og.bundle.mjs && node scripts/.make-og.bundle.mjs"
+  },
+  "dependencies": {
+    "i18next": "^27.2.16",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-i18next": "^18.0.4",
+    "@pow-arcade/platform": "*"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "i18next-cli": "^1.99.2",
+    "typescript": "~5.8.3",
+    "vite": "^8.0.0"
+  }
+}

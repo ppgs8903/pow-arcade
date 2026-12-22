@@ -1,0 +1,136 @@
+{
+  "game": {
+    "bigMash": "BIG MASH!",
+    "boom": "BOOM!",
+    "crowd1": "THE CROWD'S HERE!",
+    "crowd2": "MORE FANS!",
+    "crowd3": "FULL HOUSE!",
+    "crowdSub": "LET'S GO!",
+    "crowdSub3": "MAX HYPE!",
+    "dontTap": "DON'T TAP!",
+    "dragIt": "DRAG IT!",
+    "endlessMode": "ENDLESS!",
+    "endlessSub": "Hit zero points and it's over!",
+    "feverSub": "DOUBLE SCORE!",
+    "fullPower": "FULL POWER!",
+    "gotIt": "GOT IT!",
+    "hold": "HOLD!",
+    "hypeMax": "FULL HYPE!",
+    "mash": "MASH!",
+    "points": "{{points}} PTS!",
+    "popThem": "POP THEM!",
+    "pow": "POW!",
+    "powerUp": "POWER-UP!",
+    "shieldSaved": "SHIELD SAVED YOU!",
+    "slash": "SLASH!",
+    "smash": "SMASH!",
+    "swipe": "SWIPE!",
+    "wham": "WHAM!"
+  },
+  "home": {
+    "back": "Back",
+    "badge": "PUNCH THE FRUIT!",
+    "endless": "∞ ENDLESS",
+    "endlessBest": "Endless best: survived {{seconds}}s",
+    "hint": "Tap · Mash · Hold · Swipe — fill the FEVER!",
+    "level": "Level {{level}}",
+    "levelLabel": "Level {{level}} · {{name}} — {{sub}}",
+    "start": "START",
+    "titleLine1": "POW!",
+    "titleLine2": "FRUIT"
+  },
+  "hud": {
+    "double": "2×",
+    "shield": "SHIELD",
+    "slow": "SLOW"
+  },
+  "level": {
+    "1": {
+      "name": "Circle Pop",
+      "sub": "Pop every circle!"
+    },
+    "2": {
+      "name": "Mash Madness",
+      "sub": "Mash the golden fruit!"
+    },
+    "3": {
+      "name": "Hold & Drag",
+      "sub": "Hold to charge, drag the fruit!"
+    },
+    "4": {
+      "name": "Swipe Slice",
+      "sub": "Swipe along the arrow!"
+    },
+    "5": {
+      "name": "Bomb Party",
+      "sub": "Everything's here — don't tap bombs!"
+    },
+    "6": {
+      "name": "Dopamine Finale",
+      "sub": "Full hype — go to the end!"
+    }
+  },
+  "pause": {
+    "home": "HOME",
+    "resume": "RESUME",
+    "title": "PAUSED"
+  },
+  "praise": [
+    "AWESOME!",
+    "SO COOL!",
+    "COOL!",
+    "AMAZING!",
+    "UNSTOPPABLE!",
+    "WOW!",
+    "ON FIRE!",
+    "PERFECT!",
+    "INCREDIBLE!",
+    "GO GO GO!"
+  ],
+  "props": {
+    "clear": "CLEAR",
+    "double": "2× POINTS",
+    "shield": "SHIELD",
+    "slow": "SLOW-MO"
+  },
+  "result": {
+    "adShield": "Watch ad for a shield (next level)",
+    "allClear": "ALL CLEAR!",
+    "clear": "LEVEL CLEAR!",
+    "endlessLine": "Endless · survived {{seconds}}s",
+    "endlessMeta": "Top score {{score}} · Record {{best}}s",
+    "meta": "Accuracy {{accuracy}}%  Max combo ×{{combo}}",
+    "next": "NEXT LEVEL",
+    "retry": "RETRY",
+    "retryEndless": "TRY AGAIN",
+    "seconds": "{{seconds}}s",
+    "timeUp": "TIME UP!"
+  },
+  "settings": {
+    "chinese": "中文",
+    "close": "Close",
+    "english": "English",
+    "language": "Language",
+    "off": "Off",
+    "on": "On",
+    "sound": "Sound",
+    "title": "Settings"
+  },
+  "signs": [
+    "GO!",
+    "WOW!",
+    "★",
+    "GO GO!"
+  ],
+  "site": {
+    "brand": "POW! ARCADE",
+    "tagline": "A free mini-game collection for your browser",
+    "games": "Games",
+    "playFeatured": "Play featured game",
+    "playNow": "Play free now",
+    "comingSoon": "Coming soon",
+    "featuredGame": "Featured game",
+    "collectionTitle": "The collection",
+    "browseCollection": "Browse the collection"
+  }
+}

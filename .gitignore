@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-*/
+.output/
+.tanstack/
+.env.local
+*.tsbuildinfo
+.DS_Store
+scripts/.record-promo.bundle.mjs
+scripts/.make-og.bundle.mjs

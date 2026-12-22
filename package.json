@@ -1,0 +1,23 @@
+{
+  "name": "pow-arcade",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "POW! ARCADE （砰砰街机） — a mini-game collection. Each game builds standalone for web, Reddit and YouTube; apps/web is the collection site.",
+  "license": "MIT",
+  "workspaces": ["apps/*", "games/*", "packages/*"],
+  "scripts": {
+    "dev:web": "npm run dev -w @pow-arcade/web",
+    "build:web": "npm run build -w @pow-arcade/web",
+    "dev:game:pow-fruit": "npm run dev -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit": "npm run build -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:web": "npm run build -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:reddit": "npm run build:reddit -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:youtube": "npm run build:youtube -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:single": "npm run build:single -w @pow-arcade/pow-fruit",
+    "package:game:pow-fruit:reddit": "npm run package:reddit -w @pow-arcade/pow-fruit",
+    "media:promo": "npm run media:promo -w @pow-arcade/pow-fruit",
+    "media:og": "npm run media:og -w @pow-arcade/pow-fruit",
+    "typecheck": "npm run typecheck -w @pow-arcade/web && npm run typecheck -w @pow-arcade/pow-fruit"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "game": {
+    "bigMash": "大连点!",
+    "boom": "轰!",
+    "crowd1": "气氛组到场!",
+    "crowd2": "观众围过来了!",
+    "crowd3": "全场围观!",
+    "crowdSub": "加油加油!",
+    "crowdSub3": "气氛拉满!",
+    "dontTap": "别点!",
+    "dragIt": "拖过去!",
+    "endlessMode": "无限模式!",
+    "endlessSub": "分数归零就失败!",
+    "feverSub": "分数翻倍!",
+    "fullPower": "蓄满!",
+    "gotIt": "拖到了!",
+    "hold": "长按!",
+    "hypeMax": "氛围拉满!",
+    "mash": "连点!",
+    "points": "{{points}}分!",
+    "popThem": "点爆它!",
+    "pow": "砰!",
+    "powerUp": "道具发动",
+    "shieldSaved": "护盾挡住了!",
+    "slash": "唰!",
+    "smash": "哐!",
+    "swipe": "滑!",
+    "wham": "咚!"
+  },
+  "home": {
+    "back": "返回",
+    "badge": "POW! FRUIT",
+    "endless": "∞ 无限",
+    "endlessBest": "无限纪录 存活 {{seconds}} 秒",
+    "hint": "点圈 · 连点 · 长按 · 滑动,打满FEVER!",
+    "level": "第 {{level}} 关",
+    "levelLabel": "第 {{level}} 关 · {{name}} — {{sub}}",
+    "start": "开 始",
+    "titleLine1": "砰砰",
+    "titleLine2": "果拳"
+  },
+  "hud": {
+    "double": "双倍",
+    "shield": "护盾",
+    "slow": "减速"
+  },
+  "level": {
+    "1": {
+      "name": "多圈点点乐",
+      "sub": "圈圈点爆它!"
+    },
+    "2": {
+      "name": "疯狂连点",
+      "sub": "金色大果连点打爆!"
+    },
+    "3": {
+      "name": "长按蓄力",
+      "sub": "长按蓄力,拖拽水果!"
+    },
+    "4": {
+      "name": "滑动切果",
+      "sub": "顺着箭头滑过去!"
+    },
+    "5": {
+      "name": "炸弹派对",
+      "sub": "什么都有,炸弹别点!"
+    },
+    "6": {
+      "name": "多巴胺终局",
+      "sub": "全场沸腾,打到最后!"
+    }
+  },
+  "pause": {
+    "home": "返回首页",
+    "resume": "继续",
+    "title": "暂停"
+  },
+  "praise": [
+    "真棒!",
+    "帅呆了!",
+    "COOL!",
+    "太强了!",
+    "无敌!",
+    "好厉害!",
+    "燃起来了!",
+    "PERFECT!",
+    "绝了!",
+    "冲冲冲!"
+  ],
+  "props": {
+    "clear": "清屏",
+    "double": "双倍积分",
+    "shield": "护盾",
+    "slow": "减速"
+  },
+  "result": {
+    "adShield": "看广告得护盾（下一关）",
+    "allClear": "全部通关!",
+    "clear": "过关啦!",
+    "endlessLine": "无限模式 · 存活 {{seconds}} 秒",
+    "endlessMeta": "最高分 {{score}} · 纪录 {{best}} 秒",
+    "meta": "命中率 {{accuracy}}%　最高连击 ×{{combo}}",
+    "next": "下 一 关",
+    "retry": "再来一次",
+    "retryEndless": "再挑战一次",
+    "seconds": "{{seconds}} 秒",
+    "timeUp": "挑战结束!"
+  },
+  "settings": {
+    "chinese": "中文",
+    "close": "关闭",
+    "english": "English",
+    "language": "语言",
+    "off": "关",
+    "on": "开",
+    "sound": "声音",
+    "title": "设置"
+  },
+  "signs": [
+    "加油!",
+    "哇!",
+    "★",
+    "冲!"
+  ],
+  "site": {
+    "brand": "POW! ARCADE",
+    "tagline": "免费浏览器小游戏集合",
+    "games": "游戏",
+    "playFeatured": "玩主打游戏",
+    "playNow": "免费开玩",
+    "comingSoon": "即将推出",
+    "featuredGame": "主打游戏",
+    "collectionTitle": "游戏集合",
+    "browseCollection": "浏览全部游戏"
+  }
+}

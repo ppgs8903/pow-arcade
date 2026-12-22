@@ -1,0 +1,62 @@
+/* Landing-page chrome around the game stage (game styles in styles.css). */
+.site-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: #191423; color: #fff3d6;
+  font-family: "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+}
+.site-nav a { color: #fff3d6; text-decoration: none; font-weight: 800; margin-left: 18px; }
+.site-logo { margin-left: 0 !important; color: #ffd23f !important; font-size: 20px; letter-spacing: .5px; }
+.site-main {
+  max-width: 760px; margin: 0 auto; padding: 28px 20px 48px;
+  color: #191423; line-height: 1.65; font-size: 17px;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.site-main h1 { font-size: 34px; line-height: 1.2; text-align: center; }
+.site-main h2 { margin-top: 36px; }
+.lede { text-align: center; font-size: 19px; }
+.game-shell { margin: 24px auto; }
+.game-loading { text-align: center; padding: 60px 0; font-weight: 800; }
+.site-footer {
+  text-align: center; padding: 24px 16px; background: #191423; color: #fff3d6;
+  font-family: system-ui, sans-serif; font-size: 14px;
+}
+
+.game-shot { margin: 28px auto; text-align: center; }
+.game-shot img {
+  width: min(360px, 88vw); height: auto; border-radius: 22px;
+  border: 4px solid #191423; box-shadow: 6px 8px 0 rgba(25, 20, 35, .25);
+}
+.game-shot figcaption { margin-top: 12px; color: #555; font-size: 15px; }
+
+/* Collection hero + games grid */
+.hero { text-align: center; }
+.hero-ctas { margin: 22px 0 6px; }
+.play-cta {
+  display: inline-block; background: #ff2e88; color: #fff; font-weight: 900;
+  text-decoration: none; padding: 10px 18px; border-radius: 999px;
+  border: 3px solid #191423; box-shadow: 4px 4px 0 #191423;
+}
+.play-cta.big { font-size: 19px; padding: 13px 24px; }
+.ghost-cta {
+  display: inline-block; color: #191423; font-weight: 800; text-decoration: none;
+  padding: 10px 18px; border-radius: 999px; border: 3px solid #191423; background: #fff3d6;
+}
+.games-grid {
+  list-style: none; margin: 18px 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;
+}
+.game-card {
+  border: 3px solid #191423; border-radius: 18px; padding: 16px 18px;
+  background: #fff; box-shadow: 5px 6px 0 rgba(25, 20, 35, .2);
+}
+.game-card.featured { background: #fff3d6; }
+.game-card.soon { opacity: .82; background: #f6f2ff; }
+.game-card h3 { margin: 4px 0 8px; font-size: 22px; }
+.game-card-genre {
+  margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 1.2px;
+  text-transform: uppercase; color: #7b5cff;
+}
+.soon-badge {
+  display: inline-block; font-weight: 900; color: #7b5cff;
+  border: 2px dashed #7b5cff; border-radius: 999px; padding: 6px 14px;
+}

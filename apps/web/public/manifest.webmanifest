@@ -1,0 +1,21 @@
+{
+  "name": "POW! ARCADE — Mini Games Collection",
+  "short_name": "POW! ARCADE",
+  "description": "Free online mini games collection — play POW! FRUIT and more bite-size browser arcade games, no download.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff3d6",
+  "theme_color": "#ff2e88",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

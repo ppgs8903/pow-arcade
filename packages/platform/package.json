@@ -1,0 +1,12 @@
+{
+  "name": "@pow-arcade/platform",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared PlatformAdapter contract + web/reddit/youtube adapters for POW! ARCADE games (template/reference \u2014 see README).",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
