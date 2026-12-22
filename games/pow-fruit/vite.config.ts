@@ -69,7 +69,9 @@ export default defineConfig(({ mode }) => ({
   publicDir: false,
   build: {
     outDir: OUT_DIRS[mode] ?? "dist",
-    assetsInlineLimit: 100000000,
+    // Inline images/fonts as before, but keep audio as separate files
+    // (portal builds must ship real audio files, not data URIs in JS).
+    assetsInlineLimit: (filePath: string) => !/\.(mp3|ogg|wav)$/i.test(filePath),
     rollupOptions: { input: "game.html" },
   },
 }));

@@ -219,12 +219,13 @@ export class GameEngine {
     this.spawnTarget("tap",0);this.spawnTarget("tap",2);this.spawnTarget("tap",5);
     this.state.nextSpawn=0.55;
     this.state.state="playing";
+    this.audio.startBgm(LEVELS[idx].bpm, 0);
     this.platform.gameplayStart?.();
     this.burstConfetti(14);
     void this.platform.logEvent("LEVEL_STARTED",{level_index:idx});
     this.pushSnapshot(true);
   }
-  goHome(){if(this.state.state==="playing"||this.state.state==="paused")this.platform.gameplayStop?.();this.state.state="home";this.state.targets=[];this.pushSnapshot(true);}
+  goHome(){if(this.state.state==="playing"||this.state.state==="paused")this.platform.gameplayStop?.();this.audio.stopBgm();this.state.state="home";this.state.targets=[];this.pushSnapshot(true);}
   pickKind(){
     // endless: mostly taps — hold/drag are seasoning, not the main course
     const mix=this.state.mode==="endless"
@@ -378,7 +379,7 @@ export class GameEngine {
     if(stars>(this.save.stars[this.state.level]||0))this.save.stars[this.state.level]=stars;
     if(this.state.score>(this.save.best[this.state.level]||0))this.save.best[this.state.level]=this.state.score;
     this.save.unlocked=Math.max(this.save.unlocked,Math.min(6,this.state.level+2));
-    this.persistSave();this.state.state="result";this.audio.sfxClear();this.burstConfetti(44);
+    this.audio.stopBgm();this.persistSave();this.state.state="result";this.audio.sfxClear();this.burstConfetti(44);
     this.platform.gameplayStop?.();this.maybeInterstitial();
     void this.platform.submitScore(this.state.score);
     void this.platform.logEvent("LEVEL_COMPLETED",{level_index:this.state.level,score:this.state.score});
@@ -400,7 +401,7 @@ export class GameEngine {
       endless:true,time:Math.floor(this.elapsed())};
     if(this.state.result.time>(this.save.endlessBest||0))
       this.save.endlessBest=this.state.result.time;
-    this.persistSave();this.state.state="result";this.audio.sfxBoom();
+    this.audio.stopBgm();this.persistSave();this.state.state="result";this.audio.sfxBoom();
     this.platform.gameplayStop?.();this.maybeInterstitial();
     void this.platform.submitScore(this.state.peak);
     void this.platform.logEvent("ENDLESS_COMPLETED",{time:this.state.result.time,score:this.state.peak});
@@ -497,14 +498,8 @@ export class GameEngine {
     if(this.state.slow>0){this.state.slow=Math.max(0,this.state.slow-dt);
       for(const tg of this.state.targets)tg.born+=dt*0.55;}
     if(this.state.double>0)this.state.double=Math.max(0,this.state.double-dt);
-    // BGM 16ths
-    if(this.audio.ctx){
-      const stepSec=60/lv.bpm/4;
-      while(this.state.startAt+this.state.nextStep*stepSec<t+0.14){
-        this.audio.schedule16th(this.state.nextStep,this.state.startAt+this.state.nextStep*stepSec,tierOf(this.state.combo,this.state.fever));
-        this.state.nextStep++;
-      }
-    }
+    // BGM: loop file, tier follows combo/fever (tempo fixed per level)
+    this.audio.setBgmTier(tierOf(this.state.combo,this.state.fever));
     const endless=this.state.mode==="endless";
     if(endless){
       // score constantly drains, faster over time; zero = fail

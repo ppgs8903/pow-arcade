@@ -13,8 +13,13 @@ import zh from "./locales/zh.json";
  *    (i18next-cli, config in i18next.config.ts) */
 export type Lang = "en" | "zh";
 
+/** Playgama rule 3.4.2: language comes ONLY from the Bridge — no
+ *  localStorage, no ?lang query, no browser/OS detection. */
+const IS_PLAYGRAMA = import.meta.env.VITE_PLATFORM === "playgama";
+
 function initialLang(): { lang: Lang; explicit: boolean } {
   if (typeof window === "undefined") return { lang: "en", explicit: false };
+  if (IS_PLAYGRAMA) return { lang: "en", explicit: false };
   try {
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "zh") return { lang: q, explicit: true };
@@ -43,7 +48,7 @@ export function setLang(lang: Lang, userChoice = true) {
   if (userChoice) explicit = true;
   void i18next.changeLanguage(lang);
   if (typeof document !== "undefined") document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-  if (userChoice && !import.meta.env.VITE_PLATFORM) {
+  if (userChoice && !import.meta.env.VITE_PLATFORM && !IS_PLAYGRAMA) {
     try { localStorage.setItem("powFruitLang", lang); } catch { /* ignore */ }
   }
 }

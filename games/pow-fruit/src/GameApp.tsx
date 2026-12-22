@@ -35,7 +35,9 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === "Escape") {
+      // P toggles pause (Esc is reserved by browsers for exiting fullscreen —
+      // Playgama rule 1.5.2 forbids using it)
+      if (e.code === "KeyP") {
         if (snap.screen === "playing") engine()?.pause();
         else if (snap.screen === "paused") engine()?.resume();
       }

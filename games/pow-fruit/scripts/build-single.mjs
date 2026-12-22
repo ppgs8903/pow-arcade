@@ -9,6 +9,7 @@ const result = await build({
   entryPoints: ["src/game-entry.tsx"],
   bundle: true, minify: true, format: "iife", target: "es2017",
   jsx: "automatic", write: false, outdir: "dist-single",
+  loader: { ".mp3": "dataurl" },
   define: {
     "process.env.NODE_ENV": '"production"',
     "import.meta.env.VITE_PLATFORM": '"web"',
