@@ -33,6 +33,39 @@ export const canonical = (path: string) =>
 
 export const REDDIT_COMMUNITY_URL = "https://www.reddit.com/r/pow_fruit_dev/";
 
+/** ---- Site chrome config: the single source for Header/Footer ----
+ *  Header.tsx / Footer.tsx are the only top-bar/bottom-bar components and
+ *  render once in the root layout (__root.tsx); pages never repeat that
+ *  markup. Edit menu items, legal links and friend links here only. */
+export interface ChromeLink { label: string; path: string }
+export const NAV_LINKS: ChromeLink[] = [
+  { label: "How to Play", path: "how-to-play" },
+  { label: "Platforms", path: "platforms" },
+  { label: "FAQ", path: "faq" },
+  { label: "Blog", path: "blog" },
+];
+export const FOOTER_GAME_LINKS: ChromeLink[] = [
+  { label: "All mini games", path: "games" },
+  { label: "POW! FRUIT 🔥 NEW", path: "pow-fruit" },
+  { label: "How to play", path: "how-to-play" },
+  { label: "Where to play", path: "platforms" },
+  { label: "Dev blog", path: "blog" },
+  { label: "FAQ", path: "faq" },
+];
+export const LEGAL_LINKS: ChromeLink[] = [
+  { label: "Privacy Policy", path: "privacy" },
+  { label: "Terms of Use", path: "terms" },
+];
+export const FRIEND_LINKS = [
+  { label: "MeowStash 🐱", url: "https://meowstash.online/" },
+];
+/** Contact address in parts — assembled in JS on click/mount so the plain
+ *  address never appears in page text or prerendered HTML. */
+export const CONTACT_EMAIL_PARTS = ["cypher8903", "protonmail.com"];
+export const CONTACT_SUBJECT = "POW! ARCADE feedback";
+export const CONTACT_BODY =
+  "Hi POW! ARCADE team,\n\nGame / page:\nWhat happened:\nDevice & browser:\n\nThanks!";
+
 /** Per-route social meta so sub-pages don't inherit the home title/desc. */
 export const pageMeta = (title: string, description: string, path: string) => [
   { title },

@@ -29,11 +29,11 @@ export function PromoVideo({ compact = false }: { compact?: boolean }) {
       aria-label="POW! FRUIT gameplay video"
       className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-gutter-lg px-gutter-md lg:grid-cols-12 lg:px-gutter-lg"
     >
-      <div className="flex justify-center lg:col-span-5">
+      <div className="flex items-center justify-center self-center lg:col-span-5">
         <div className="phone-frame comic-shadow-lg">
           <video
             ref={ref}
-            className="block aspect-[9/16] w-full rounded-[28px] object-cover"
+            className="promo-video"
             src={href("video/pow-fruit-promo.mp4")}
             poster={href("video/pow-fruit-poster.webp")}
             width={540}

@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { collectionGames, href } from "../site";
+import { NAV_LINKS, collectionGames, href } from "../site";
 import { GameBadges } from "./Badges";
 import { IconClose, IconMenu, IconPlay } from "./Icons";
 
-const links = [
-  { label: "How to Play", path: "how-to-play", href: href("how-to-play") },
-  { label: "Platforms", path: "platforms", href: href("platforms") },
-  { label: "FAQ", path: "faq", href: href("faq") },
-  { label: "Blog", path: "blog", href: href("blog") },
-];
+/** Menu items come from NAV_LINKS in site.ts (single chrome config). */
+const links = NAV_LINKS.map((l) => ({ ...l, href: href(l.path) }));
 
 /** Current path segment ("" = home), read on mount — header lives in the
  *  root shell, outside router state, so location is the source of truth. */

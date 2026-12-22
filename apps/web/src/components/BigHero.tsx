@@ -115,7 +115,7 @@ export function BigHero() {
                 height={540}
                 fetchPriority="high"
                 alt="POW! FRUIT gameplay: round-faced cat boxer mascot punching fruit circles in FEVER x2 mode with a cheering crowd"
-                className="aspect-[4/3] w-full rounded-lg border-2 border-ink object-cover object-center"
+                className="hero-shot rounded-lg border-2 border-ink"
               />
             </div>
             <span aria-hidden="true" className="badge-sticker absolute -left-2 -top-3 -rotate-6 bg-fever-gold px-3 py-1 text-title-md text-ink">

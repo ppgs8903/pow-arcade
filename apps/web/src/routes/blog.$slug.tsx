@@ -88,7 +88,7 @@ function BlogArticle() {
           width={p.image.width}
           height={p.image.height}
           alt={p.image.alt}
-          className="comic-shadow mx-auto max-h-[520px] w-full rounded-xl border-2 border-ink object-cover object-center"
+          className="blog-hero-img comic-shadow rounded-xl border-2 border-ink"
         />
       </header>
 
@@ -122,9 +122,9 @@ function BlogArticle() {
         </h2>
         <div className="candy-grid">
           {others.map((o) => (
-            <article key={o.slug} className="game-card comic-shadow flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest">
-              <a href={href(`blog/${o.slug}`)} aria-label={o.title}>
-                <img src={href(o.image.src)} width={o.image.width} height={o.image.height} loading="lazy" alt={o.image.alt} className="aspect-[16/9] w-full object-cover object-center" />
+            <article key={o.slug} className="game-card comic-shadow flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest">
+              <a className="blog-cover" href={href(`blog/${o.slug}`)} aria-label={o.title}>
+                <img src={href(o.image.src)} width={o.image.width} height={o.image.height} loading="lazy" alt={o.image.alt} />
               </a>
               <div className="flex flex-1 flex-col gap-gutter-sm p-gutter-md">
                 <h3 className="font-headline text-title-lg text-on-surface">
