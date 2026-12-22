@@ -21,9 +21,9 @@ export const Route = createFileRoute("/how-to-play")({
 
 function HowToPlay() {
   return (
-    <main className="site-main">
+    <main className="site-prose mx-auto max-w-[760px] px-4 pb-12 pt-7 font-site text-[16px] leading-[1.65] text-ink sm:px-5 sm:text-[17px]">
       <h1>How to play POW! FRUIT</h1>
-      <p className="lede">
+      <p className="text-center text-[17px] sm:text-[19px]">
         POW! FRUIT is the featured first game in the POW! ARCADE mini-game
         collection — a reflex arcade game you play in the browser. Fruit
         circles appear with shrinking rings — clear each circle with the move

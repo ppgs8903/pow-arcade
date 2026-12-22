@@ -60,18 +60,34 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <header className="site-nav">
-          <Link to="/" className="site-logo">POW! ARCADE</Link>
-          <nav aria-label="Site">
-            <Link to="/games">Games</Link>
-            <Link to="/">Play featured</Link>
-            <Link to="/how-to-play">How to play</Link>
-            <Link to="/faq">FAQ</Link>
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-ink px-4 py-3 font-display text-cream sm:px-5">
+          <Link
+            to="/"
+            className="text-lg font-extrabold tracking-wide text-pow-yellow no-underline sm:text-xl"
+          >
+            POW! ARCADE
+          </Link>
+          <nav
+            aria-label="Site"
+            className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[15px] font-extrabold sm:gap-x-5 sm:text-base"
+          >
+            <Link to="/games" className="text-cream no-underline hover:text-pow-yellow">
+              Games
+            </Link>
+            <Link to="/" className="text-cream no-underline hover:text-pow-yellow">
+              Play featured
+            </Link>
+            <Link to="/how-to-play" className="text-cream no-underline hover:text-pow-yellow">
+              How to play
+            </Link>
+            <Link to="/faq" className="text-cream no-underline hover:text-pow-yellow">
+              FAQ
+            </Link>
           </nav>
         </header>
         {children}
-        <footer className="site-footer">
-          <p>
+        <footer className="bg-ink px-4 py-6 text-center font-site text-sm text-cream">
+          <p className="mx-auto max-w-2xl">
             POW! ARCADE — a free online mini games collection for your
             browser. Featured game: POW! FRUIT （砰砰果拳）. No download, no
             sign-up.

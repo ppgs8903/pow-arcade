@@ -25,9 +25,9 @@ export const Route = createFileRoute("/games")({
 
 function Games() {
   return (
-    <main className="site-main">
+    <main className="site-prose mx-auto max-w-[760px] px-4 pb-12 pt-7 font-site text-[16px] leading-[1.65] text-ink sm:px-5 sm:text-[17px]">
       <h1>POW! ARCADE mini games</h1>
-      <p className="lede">
+      <p className="text-center text-[17px] sm:text-[19px]">
         A growing collection of free online mini games for your browser — no
         download, no sign-up, short sessions on phone or desktop. POW! FRUIT
         is playable now; the rest of the collection is in the oven.

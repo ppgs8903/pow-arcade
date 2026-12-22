@@ -24,7 +24,7 @@ export const Route = createFileRoute("/faq")({
 
 function Faq() {
   return (
-    <main className="site-main">
+    <main className="site-prose mx-auto max-w-[760px] px-4 pb-12 pt-7 font-site text-[16px] leading-[1.65] text-ink sm:px-5 sm:text-[17px]">
       <h1>POW! ARCADE frequently asked questions</h1>
       {faqItems.map((f) => (
         <article key={f.q}>

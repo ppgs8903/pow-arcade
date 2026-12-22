@@ -38,20 +38,20 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return (
-    <main className="site-main">
-      <section className="hero">
+    <main className="site-prose mx-auto max-w-[760px] px-4 pb-12 pt-7 font-site text-[16px] leading-[1.65] text-ink sm:px-5 sm:text-[17px]">
+      <section className="text-center">
         <h1>POW! ARCADE — a free online mini games collection</h1>
-        <p className="lede">
+        <p className="text-center text-[17px] sm:text-[19px]">
           Bite-size browser arcade games, playable instantly with no
           download and no sign-up. Start with the featured first game,{" "}
           <strong>POW! FRUIT</strong>, and watch the collection grow — rhythm,
           puzzle, runner and music mini games are on the way.
         </p>
-        <p className="hero-ctas">
-          <a className="play-cta big" href="#play">
+        <p className="my-5 flex flex-wrap items-center justify-center gap-3">
+          <a className="cta-play cta-play-big" href="#play">
             ▶ Play POW! FRUIT free
           </a>{" "}
-          <a className="ghost-cta" href={href("games")}>
+          <a className="cta-ghost" href={href("games")}>
             Browse the collection
           </a>
         </p>
@@ -62,14 +62,14 @@ function HomePage() {
         <GamesGrid />
       </section>
 
-      <section id="play" aria-label="Play POW! FRUIT online" className="game-shell">
+      <section id="play" aria-label="Play POW! FRUIT online" className="my-6 scroll-mt-4">
         <h2>Featured game: POW! FRUIT — the fruit punching game</h2>
         <p>
           Punch fruit circles before their rings close. Tap, mash, hold,
           swipe and drag your way through six 30-second levels and an endless
           survival mode — right here in your browser.
         </p>
-        <Suspense fallback={<p className="game-loading">Loading game…</p>}>
+        <Suspense fallback={<p className="py-14 text-center font-extrabold">Loading game…</p>}>
           <GameApp />
         </Suspense>
         <p>
@@ -77,15 +77,16 @@ function HomePage() {
         </p>
       </section>
 
-      <figure className="game-shot">
+      <figure className="mx-auto my-7 text-center">
         <img
           src={href("screenshot-gameplay.png")}
           width={720}
           height={1280}
           loading="lazy"
+          className="mx-auto h-auto w-[min(360px,88vw)] rounded-[22px] border-4 border-ink shadow-[6px_8px_0_rgba(25,20,35,.25)]"
           alt="POW! FRUIT gameplay screenshot from the POW! ARCADE mini games collection — free online fruit punching game with tap, mash, hold and swipe fruit circles, FEVER double score and a cheering crowd, playable in your browser with no download"
         />
-        <figcaption>
+        <figcaption className="mt-3 text-[15px] text-[#555]">
           FEVER mode in POW! FRUIT: mash the golden fruit, hold, swipe —
           and never tap the bomb.
         </figcaption>

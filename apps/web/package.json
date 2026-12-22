@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "POW! ARCADE collection site \u2014 TanStack Start, prerendered for GitHub Pages, SEO/GEO landing for the mini-game collection.",
+  "description": "POW! ARCADE collection site — TanStack Start, prerendered for GitHub Pages, SEO/GEO landing for the mini-game collection.",
   "license": "MIT",
   "scripts": {
     "dev": "vite dev",
@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "@pow-arcade/pow-fruit": "*",
+    "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
