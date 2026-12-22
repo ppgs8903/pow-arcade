@@ -4,7 +4,7 @@
   "version": "2.4.0",
   "type": "module",
   "description": "POW! FRUIT \u2014 punch-the-fruit arcade mini game. Standalone builds for web, Reddit (Devvit) and YouTube Playables.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "main": "./src/GameApp.tsx",
   "exports": {
     ".": "./src/GameApp.tsx",

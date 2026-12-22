@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "POW! ARCADE （砰砰街机） — a mini-game collection. Each game builds standalone for web, Reddit and YouTube; apps/web is the collection site.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "workspaces": ["apps/*", "games/*", "packages/*"],
   "scripts": {
     "dev:web": "npm run dev -w @pow-arcade/web",

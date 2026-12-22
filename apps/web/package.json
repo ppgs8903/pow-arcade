@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "POW! ARCADE collection site — TanStack Start, prerendered for GitHub Pages, SEO/GEO landing for the mini-game collection.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build && node scripts/write-seo-files.mjs",
