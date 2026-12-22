@@ -1,4 +1,4 @@
-import { collectionGames } from "../site";
+import { collectionGames, gamePageHref } from "../site";
 
 /** Collection catalogue grid. Playable games link to the play section;
  *  roadmap slots are clearly marked coming soon and are not links. */
@@ -16,9 +16,14 @@ export function GamesGrid({ playHref = "#play" }: { playHref?: string }) {
           <h3>{g.name}</h3>
           <p>{g.blurb}</p>
           {g.status === "playable" ? (
-            <a className="play-cta" href={playHref}>
-              ▶ Play free now
-            </a>
+            <>
+              <a className="play-cta" href={playHref}>
+                ▶ Play free now
+              </a>{" "}
+              <a className="ghost-cta" href={gamePageHref}>
+                Full-page game ↗
+              </a>
+            </>
           ) : (
             <span className="soon-badge" aria-label={`${g.name} coming soon`}>
               Coming soon

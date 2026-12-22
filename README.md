@@ -79,7 +79,7 @@ Web 包里不带 Reddit/YouTube 的 SDK 和 key（构建后可 grep 验证）。
 3. 在 `apps/web/src/site.ts` 的 `collectionGames` 注册游戏（名称、简介、
    长尾关键词、是否可玩），落地页游戏墙和 `/games` 自动展示；
    可玩的游戏在首页 lazy import 它的包（参考 POW! FRUIT）。
-4. 更新 `apps/web/public/` 的 `sitemap.xml`、`llms.txt`、OG 图；
+4. 更新 OG 图；`sitemap.xml`/`robots.txt`/`llms.txt` 由构建脚本生成（`apps/web/scripts/write-seo-files.mjs`）；
    宣传素材必须用真实玩法渲染（见 AGENTS.md）。
 5. 根 `package.json` 加 `build:game:<slug>:*` 命令别名。
 

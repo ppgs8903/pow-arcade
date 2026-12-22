@@ -17,8 +17,11 @@ description: 打包或部署 POW! ARCADE 集合站/任意游戏到 Web、GitHub 
 | 游戏 YouTube | `npm run build:game:pow-fruit:youtube` | `games/pow-fruit/dist-youtube/`（SDK 已注入） |
 
 ## 各目标部署
-- **GitHub Pages**：push `main` 触发 `.github/workflows/deploy.yml`（只构建 apps/web，
-  自动按仓库名设 BASE_PATH/VITE_SITE_URL）；仓库 Settings → Pages → GitHub Actions。
+- **GitHub Pages**：push `main` 触发 `.github/workflows/deploy.yml`——构建 apps/web（集合站）
+  + `build:game:pow-fruit:web`，再把游戏 dist 拷到站点的 `/games/pow-fruit/`，
+  一起上传为一个 Pages 产物；自动按仓库名设 BASE_PATH/VITE_SITE_URL，
+  robots/sitemap/llms 由 `apps/web/scripts/write-seo-files.mjs` 在构建末尾按 VITE_SITE_URL 生成。
+  仓库 Settings → Pages → Source 选 GitHub Actions。
 - **单文件 HTML**：双击/手机可开；微信里 .html 文件不执行 JS，必须走 http 链接托管。
   源码里的 `game.html` 是 Vite 入口模板，不能双击（file:// 拦模块脚本报 CORS）。
 - **Reddit**：用户本地建 Devvit React 模板项目后，

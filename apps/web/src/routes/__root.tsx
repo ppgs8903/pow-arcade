@@ -8,7 +8,7 @@ import {
 import type { ReactNode } from "react";
 import appCss from "@pow-arcade/pow-fruit/styles.css?url";
 import siteCss from "../site.css?url";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical } from "../site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical, href } from "../site";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -45,9 +45,8 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "stylesheet", href: siteCss },
-      { rel: "icon", href: "icon.svg", type: "image/svg+xml" },
-      { rel: "manifest", href: "manifest.webmanifest" },
-      { rel: "canonical", href: canonical("/") },
+      { rel: "icon", href: href("icon.svg"), type: "image/svg+xml" },
+      { rel: "manifest", href: href("manifest.webmanifest") },
     ],
   }),
   shellComponent: RootDocument,

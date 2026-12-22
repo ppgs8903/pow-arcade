@@ -4,8 +4,20 @@
  *  are derived from it. POW! FRUIT is game #1 in the collection. */
 export const SITE_URL = (
   (import.meta.env.VITE_SITE_URL as string | undefined) ||
-  "https://example.github.io/pow-fruit-web"
+  "https://example.github.io/pow-arcade"
 ).replace(/\/$/, "");
+
+/** Deployed base path (e.g. "/pow-arcade/" on GitHub Pages project sites,
+ *  "/" on a custom domain). Vite sets BASE_URL from `base`. */
+export const BASE_URL = (import.meta.env.BASE_URL || "/").replace(/\/?$/, "/");
+
+/** Root-relative URL inside the deployed site, safe from sub-pages
+ *  (e.g. href("games") -> "/pow-arcade/games", not "/pow-arcade/games/games"). */
+export const href = (path: string) =>
+  path === "/" ? BASE_URL : BASE_URL + path.replace(/^\//, "");
+
+/** Standalone game page (games/pow-fruit/dist copied here by the deploy workflow). */
+export const gamePageHref = href("games/pow-fruit/");
 
 export const SITE_NAME = "POW! ARCADE";
 export const SITE_TAGLINE = "A free mini-game collection for your browser";

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GamesGrid } from "../components/GamesGrid";
-import { canonical, collectionJsonLd } from "../site";
+import { canonical, collectionJsonLd, href } from "../site";
 
 const title = "Mini Games Collection — POW! ARCADE Free Browser Arcade Games";
 const description =
@@ -32,7 +32,7 @@ function Games() {
         download, no sign-up, short sessions on phone or desktop. POW! FRUIT
         is playable now; the rest of the collection is in the oven.
       </p>
-      <GamesGrid playHref="./#play" />
+      <GamesGrid playHref={href("/") + "#play"} />
       <section>
         <h2>How the collection grows</h2>
         <p>
@@ -43,9 +43,9 @@ function Games() {
           teasers, not playable yet.
         </p>
         <p>
-          <a href="./">Play the featured game</a> ·{" "}
-          <a href="how-to-play">How to play POW! FRUIT</a> ·{" "}
-          <a href="faq">Collection FAQ</a>
+          <a href={href("/")}>Play the featured game</a> ·{" "}
+          <a href={href("how-to-play")}>How to play POW! FRUIT</a> ·{" "}
+          <a href={href("faq")}>Collection FAQ</a>
         </p>
       </section>
     </main>

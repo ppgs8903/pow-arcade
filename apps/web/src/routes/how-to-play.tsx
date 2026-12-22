@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { canonical } from "../site";
+import { canonical, href } from "../site";
 
 const title = "How to Play POW! FRUIT — POW! ARCADE Mini Game Guide";
 const description =
@@ -62,7 +62,7 @@ function HowToPlay() {
           curve adjusted by your accuracy, so clean play is rewarded with a
           faster game.
         </p>
-        <p><a href="./#play">Play POW! FRUIT now</a> · <a href="games">More mini games in the collection</a></p>
+        <p><a href={href("/") + "#play"}>Play POW! FRUIT now</a> · <a href={href("games")}>More mini games in the collection</a></p>
       </section>
     </main>
   );

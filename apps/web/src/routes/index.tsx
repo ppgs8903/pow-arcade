@@ -6,6 +6,8 @@ import {
   SITE_TITLE,
   canonical,
   collectionJsonLd,
+  gamePageHref,
+  href,
   faqItems,
   faqJsonLd,
   gameJsonLd,
@@ -49,7 +51,7 @@ function HomePage() {
           <a className="play-cta big" href="#play">
             ▶ Play POW! FRUIT free
           </a>{" "}
-          <a className="ghost-cta" href="games">
+          <a className="ghost-cta" href={href("games")}>
             Browse the collection
           </a>
         </p>
@@ -70,11 +72,14 @@ function HomePage() {
         <Suspense fallback={<p className="game-loading">Loading game…</p>}>
           <GameApp />
         </Suspense>
+        <p>
+          <a href={gamePageHref}>Open POW! FRUIT on its own page ↗</a>
+        </p>
       </section>
 
       <figure className="game-shot">
         <img
-          src="screenshot-gameplay.png"
+          src={href("screenshot-gameplay.png")}
           width={720}
           height={1280}
           loading="lazy"
@@ -136,8 +141,8 @@ function HomePage() {
           </article>
         ))}
         <p>
-          <a href="games">All mini games</a> · <a href="faq">Read the full FAQ</a> ·{" "}
-          <a href="how-to-play">How to play POW! FRUIT</a>
+          <a href={href("games")}>All mini games</a> · <a href={href("faq")}>Read the full FAQ</a> ·{" "}
+          <a href={href("how-to-play")}>How to play POW! FRUIT</a>
         </p>
       </section>
     </main>

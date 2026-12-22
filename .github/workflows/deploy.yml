@@ -30,6 +30,12 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: npm run build:web
+      - name: Build standalone game page (pow-fruit, web)
+        run: npm run build:game:pow-fruit:web
+      - name: Assemble Pages artifact (site + /games/pow-fruit/ game page)
+        run: |
+          mkdir -p apps/web/dist/client/games/pow-fruit
+          cp -R games/pow-fruit/dist/. apps/web/dist/client/games/pow-fruit/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

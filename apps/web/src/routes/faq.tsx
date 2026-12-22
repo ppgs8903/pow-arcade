@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { canonical, faqItems, faqJsonLd } from "../site";
+import { canonical, faqItems, faqJsonLd, href } from "../site";
 
 const title = "POW! ARCADE FAQ — Free Online Mini Games Collection Questions";
 const description =
@@ -32,7 +32,7 @@ function Faq() {
           <p>{f.a}</p>
         </article>
       ))}
-      <p><a href="./">Play the featured game</a> · <a href="games">Browse the collection</a></p>
+      <p><a href={href("/")}>Play the featured game</a> · <a href={href("games")}>Browse the collection</a></p>
     </main>
   );
 }

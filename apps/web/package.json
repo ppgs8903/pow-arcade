@@ -3,11 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "POW! ARCADE collection site — TanStack Start, prerendered for GitHub Pages, SEO/GEO landing for the mini-game collection.",
+  "description": "POW! ARCADE collection site \u2014 TanStack Start, prerendered for GitHub Pages, SEO/GEO landing for the mini-game collection.",
   "license": "MIT",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node scripts/write-seo-files.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
