@@ -13,3 +13,6 @@ scripts/.make-og.bundle.mjs
 games/*-reddit-package/
 games/*-reddit-package*/
 games/*-reddit-package*.zip
+scripts/.make-covers.bundle.mjs
+
+**/scripts/.*.bundle.mjs

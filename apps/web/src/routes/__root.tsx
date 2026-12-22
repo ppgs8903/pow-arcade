@@ -7,7 +7,7 @@ import {
 import type { ReactNode } from "react";
 import siteCss from "../site.css?url";
 import { Header } from "../components/Header";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical, href } from "../site";
+import { REDDIT_COMMUNITY_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical, href } from "../site";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -16,16 +16,11 @@ export const Route = createRootRoute({
       {
         name: "viewport",
         content:
-          "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover",
+          "width=device-width, initial-scale=1.0, viewport-fit=cover",
       },
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      {
-        name: "keywords",
-        content:
-          "free online mini games, mini games collection, browser arcade games no download, free games to play in browser, fruit punching game, tap mash hold swipe game, endless survival game, reflex game online, 小游戏集合, 砰砰果拳",
-      },
-      { name: "robots", content: "index, follow" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:title", content: SITE_TITLE },
@@ -50,6 +45,9 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: siteCss },
       { rel: "icon", href: href("icon.svg"), type: "image/svg+xml" },
+      { rel: "icon", href: href("favicon-96.png"), type: "image/png", sizes: "96x96" },
+      { rel: "icon", href: href("favicon-48.png"), type: "image/png", sizes: "48x48" },
+      { rel: "apple-touch-icon", href: href("apple-touch-icon.png"), sizes: "180x180" },
       { rel: "manifest", href: href("manifest.webmanifest") },
     ],
   }),
@@ -64,17 +62,23 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body className="bg-surface font-body text-on-surface antialiased">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main className="flex flex-1 flex-col gap-section pb-section">{children}</main>
+          <main id="main-content" className="flex flex-1 flex-col gap-section pb-section">{children}</main>
           <footer className="border-t-2 border-ink bg-inverse-surface py-gutter-lg text-inverse-on-surface">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md lg:px-gutter-lg">
               <p className="text-balance font-body text-body-md">
                 POW! ARCADE — Free online mini games. Featured: POW! FRUIT (砰砰果拳).
               </p>
-              <p className="font-label text-label-sm text-fever-gold">
-                Pure HTML · No backend · Instant play
-              </p>
+              <nav aria-label="Footer" className="flex flex-wrap gap-gutter-md font-label text-label-sm">
+                <a className="text-fever-gold no-underline hover:underline" href={href("games")}>Games</a>
+                <a className="text-fever-gold no-underline hover:underline" href={href("pow-fruit")}>POW! FRUIT</a>
+                <a className="text-fever-gold no-underline hover:underline" href={href("platforms")}>Platforms</a>
+                <a className="text-fever-gold no-underline hover:underline" href={href("faq")}>FAQ</a>
+                <a className="text-fever-gold no-underline hover:underline" href={href("blog")}>Blog</a>
+                <a className="text-fever-gold no-underline hover:underline" href={REDDIT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">r/pow_fruit_dev</a>
+              </nav>
             </div>
           </footer>
         </div>

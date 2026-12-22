@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Shared PlatformAdapter contract + web/reddit/youtube adapters for POW! ARCADE games (template/reference \u2014 see README).",
+  "description": "Shared PlatformAdapter contract + web/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize adapters for POW! ARCADE games.",
   "license": "UNLICENSED",
   "main": "./src/index.ts",
   "exports": {

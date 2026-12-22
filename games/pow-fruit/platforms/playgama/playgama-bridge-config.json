@@ -1,0 +1,8 @@
+{
+  "platforms": {
+    "playgama": {}
+  },
+  "advertisement": {
+    "interstitial": { "minimumDelay": 60 }
+  }
+}

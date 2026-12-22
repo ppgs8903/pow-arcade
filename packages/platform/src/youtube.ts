@@ -14,7 +14,7 @@ export const inPlayablesEnv = () =>
 
 export class YouTubePlatform implements PlatformAdapter {
   readonly id = "youtube" as const;
-  readonly capabilities = { ads: true, cloudSave: true, leaderboard: true };
+  readonly capabilities = { ads: true, rewarded: true, cloudSave: true, leaderboard: true };
   private loaded = false;
 
   async init(hooks: PlatformHooks): Promise<PlatformInit> {

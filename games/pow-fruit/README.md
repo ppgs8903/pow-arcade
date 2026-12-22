@@ -16,9 +16,14 @@ POW! ARCADE 首发游戏：多圈点点乐 + 连点/长按/滑动/拖拽/炸弹/
 | Reddit Devvit | `npm run build:reddit` | `dist-reddit/`，合并进 Devvit 项目见 [platforms/reddit/README.md](platforms/reddit/README.md) |
 | Reddit 上架包 | `npm run package:reddit` | 图标+文案+清单+构建 zip |
 | YouTube Playables | `npm run build:youtube` | `dist-youtube/`，见 [platforms/youtube/README.md](platforms/youtube/README.md) |
+| CrazyGames | `npm run build:crazygames` | `dist-crazygames/`，见 [platforms/crazygames/README.md](platforms/crazygames/README.md) |
+| Poki | `npm run build:poki` | `dist-poki/`，见 [platforms/poki/README.md](platforms/poki/README.md) |
+| Playgama | `npm run build:playgama` | `dist-playgama/`，见 [platforms/playgama/README.md](platforms/playgama/README.md) |
+| GamePix | `npm run build:gamepix` | `dist-gamepix/`，见 [platforms/gamepix/README.md](platforms/gamepix/README.md) |
+| GameMonetize | `npm run build:gamemonetize` | `dist-gamemonetize/`，见 [platforms/gamemonetize/README.md](platforms/gamemonetize/README.md) |
 | 本地开发 | `npm run dev` | localhost |
 
-平台隔离：`.env` / `.env.reddit` / `.env.youtube` 各管各的 key，
+平台隔离：`.env.<platform>` 各管各的 key（web/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize），
 适配器来自 `@pow-arcade/platform`，每个包只含自己平台的代码。
 
 ## 素材

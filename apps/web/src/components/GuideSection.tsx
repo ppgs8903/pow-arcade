@@ -39,8 +39,8 @@ const levels = [
 
 export function GuideSection() {
   const [tab, setTab] = useState<"moves" | "levels">("moves");
-  const tabOn = "rounded-full bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary";
-  const tabOff = "rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface";
+  const tabOn = "min-h-11 rounded-full bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary";
+  const tabOff = "min-h-11 rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface";
 
   return (
     <section
@@ -74,7 +74,7 @@ export function GuideSection() {
         </div>
 
         {tab === "moves" ? (
-          <div id="tab-moves" className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
+          <div id="tab-moves" role="tabpanel" className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
             {moves.map((m) => (
               <div key={m.title} className={`rounded-lg border-2 border-ink p-gutter-md ${m.tone}`}>
                 <p className={`font-label text-label-md ${m.label}`}>{m.title}</p>
@@ -83,7 +83,7 @@ export function GuideSection() {
             ))}
           </div>
         ) : (
-          <div id="tab-levels" className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
+          <div id="tab-levels" role="tabpanel" className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
             {levels.map((l) => (
               <div
                 key={l.n}

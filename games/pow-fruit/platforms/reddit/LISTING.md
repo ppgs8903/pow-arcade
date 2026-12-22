@@ -4,6 +4,7 @@
 - Display name: POW! FRUIT
 - Icon: `icon-512.png`（本目录）
 - Category: Games
+- Dedicated subreddit: r/pow_fruit_dev（社区文案见 SUBREDDIT.md）
 
 ## Short description
 Punch the fruit! Tap, mash, hold, swipe and drag in a 30-second dopamine arcade rush.
@@ -27,4 +28,6 @@ Your progress, stars and best scores are saved to your account. How long can you
 4. [ ] 真机：滑动/拖拽手势、声音、刷新后存档还在
 5. [ ] 删除模板演示 /api 路由
 6. [ ] 后台填图标 icon-512.png + 上面的描述
-7. [ ] 提交审核（devvit upload / 后台 Publish）
+7. [x] 建专用 subreddit r/pow_fruit_dev，贴 SUBREDDIT.md 的描述/置顶帖/规则
+8. [ ] 提交审核（npm run launch / npx devvit publish；upload 只是私有版本）
+9. [ ] 审核通过后安装到 r/pow_fruit_dev 并发游戏帖

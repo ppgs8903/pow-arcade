@@ -25,7 +25,11 @@ Other 三个页签。**选 Web 页签下的 React 模板**：
      （权限默认全关，不加存档/排行榜会静默失败）
 4. `npm run dev` 本地 playtest（模板会建私有测试 subreddit），
    真机验证滑动/拖拽手势与 Reddit app 不冲突
-5. 发布：按模板的 deploy/upload 命令提交审核
+5. 专用 subreddit 已建：**r/pow_fruit_dev**（审核要求）。社区描述、
+   置顶帖、规则、flair 的可直接粘贴文案见同目录 `SUBREDDIT.md`
+6. 发布：`npm run launch` / `npx devvit publish` 提交审核
+   （`deploy`/upload 只是私有版本，不算送审）；审核通过后把 app
+   安装到 r/pow_fruit_dev 并在那里发游戏帖
 
 游戏端通过 `fetch /api/*` 与服务端通信（见 `src/platform/reddit.ts`），
 存档与排行榜在 Redis 里。注意 Devvit 规则：应用内不要链接或推广

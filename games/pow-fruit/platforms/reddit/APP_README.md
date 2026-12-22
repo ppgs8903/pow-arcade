@@ -4,6 +4,11 @@ POW! FRUIT is a fast, portrait-first arcade game built for Reddit posts. A
 compact splash card appears in the feed; pressing **PLAY** opens the game in
 expanded mode.
 
+**Dedicated subreddit: r/pow_fruit_dev** — the game's home community for
+playtest posts, announcements, feedback and bug reports. The app is
+installed and played there; players post scores and feedback in that
+community.
+
 ## What the game does
 
 Fruit circles pop up with shrinking timer rings. Each circle asks for one
@@ -57,13 +62,17 @@ drawer.
 
 ## Testing
 
-1. `npm run dev` creates a private playtest post in a test subreddit.
+1. `npm run dev` creates a private playtest post in a test subreddit;
+   release/playtest posts for players go to the dedicated subreddit
+   **r/pow_fruit_dev**, where the app is installed.
 2. Open the post → PLAY → verify start, tap/mash/hold/swipe/drag, pause,
    result screen, sound, and that progress survives a page reload.
 3. Test on both mobile and desktop viewports.
 
 ## Publishing
 
-`npx devvit publish` submits the app for review. The app is intended to run
-in its dedicated subreddit; no external promotion links are included in the
-app.
+`npx devvit publish` submits the app for review (upload alone only creates a
+private version). The app runs in its dedicated subreddit, **r/pow_fruit_dev**:
+install it there from the app's page / subreddit mod tools, then create a
+post from the app so players can press PLAY in the feed. No external
+promotion links are included in the app.

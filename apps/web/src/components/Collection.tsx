@@ -77,7 +77,7 @@ export function Collection({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search mini games..."
             aria-label="Search mini games"
-            className="w-full rounded-full border-2 border-ink bg-surface-lowest py-gutter-xs pl-10 pr-gutter-md font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-ink"
+            className="min-h-11 w-full rounded-full border-2 border-ink bg-surface-lowest py-gutter-xs pl-10 pr-gutter-md font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-ink"
           />
         </div>
       </div>
@@ -91,8 +91,8 @@ export function Collection({
             aria-pressed={filter === f.id}
             className={
               filter === f.id
-                ? "comic-shadow-sm rounded-full border-2 border-ink bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary"
-                : "rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface"
+                ? "comic-shadow-sm min-h-11 rounded-full border-2 border-ink bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary"
+                : "min-h-11 rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface"
             }
           >
             {f.id === "all" ? `${f.label} (${collectionGames.length})` : f.label}

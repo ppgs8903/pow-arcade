@@ -167,3 +167,21 @@ img { max-width: 100%; }
 @utility btn-ghost {
   @apply inline-flex items-center justify-center gap-gutter-xs rounded-full border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-sm font-label text-label-lg text-on-surface comic-shadow-btn whitespace-nowrap hover:bg-surface-low;
 }
+
+/* A11y + anchor polish */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--color-ink); color: var(--color-fever-gold);
+  padding: 10px 16px; font-family: var(--font-label); border-radius: 0 0 12px 0;
+}
+.skip-link:focus-visible { left: 0; }
+:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+section[id], div[id="stage-cabinet"] { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
