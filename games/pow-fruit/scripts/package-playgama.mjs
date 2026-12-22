@@ -38,7 +38,7 @@ for (const f of ["cover-square-800x800.png", "cover-portrait-1080x1920.png", "co
   cpSync(join(coverSrc, f), join(out, "covers", f));
 }
 mkdirSync(join(out, "screenshots"), { recursive: true });
-for (const f of ["screenshot-home.png", "screenshot-gameplay.png", "screenshot-endless.png"]) {
+for (const f of ["screenshot-gameplay.png", "screenshot-fever.png", "screenshot-power.png"]) {
   cpSync(join(root, "docs/assets", f), join(out, "screenshots", f));
 }
 cpSync(join(root, "platforms/reddit/icon-512.png"), join(out, "icon-512.png"));
@@ -96,7 +96,7 @@ ${listing.howToPlay}
 ## Media
 - Covers: covers/cover-square-800x800.png（方形）、covers/cover-portrait-1080x1920.png（竖版）、covers/cover-landscape-1920x1080.png（横版）
 - Icon: icon-512.png
-- Screenshots: screenshots/screenshot-home.png、screenshot-gameplay.png、screenshot-endless.png
+- Screenshots: screenshots/screenshot-gameplay.png、screenshot-fever.png、screenshot-power.png（打击感强的帧）
 - Video: games/pow-fruit/docs/assets/promo.mp4（可选）
 
 ## Distribution
