@@ -7,7 +7,8 @@ import {
 import type { ReactNode } from "react";
 import siteCss from "../site.css?url";
 import { Header } from "../components/Header";
-import { REDDIT_COMMUNITY_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical, href } from "../site";
+import { Footer } from "../components/Footer";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical, href } from "../site";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -65,22 +66,8 @@ function RootDocument({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">Skip to content</a>
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main id="main-content" className="flex flex-1 flex-col gap-section pb-section">{children}</main>
-          <footer className="border-t-2 border-ink bg-inverse-surface py-gutter-lg text-inverse-on-surface">
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md lg:px-gutter-lg">
-              <p className="text-balance font-body text-body-md">
-                POW! ARCADE — Free online mini games. Featured: POW! FRUIT (砰砰果拳).
-              </p>
-              <nav aria-label="Footer" className="flex flex-wrap gap-gutter-md font-label text-label-sm">
-                <a className="text-fever-gold no-underline hover:underline" href={href("games")}>Games</a>
-                <a className="text-fever-gold no-underline hover:underline" href={href("pow-fruit")}>POW! FRUIT</a>
-                <a className="text-fever-gold no-underline hover:underline" href={href("platforms")}>Platforms</a>
-                <a className="text-fever-gold no-underline hover:underline" href={href("faq")}>FAQ</a>
-                <a className="text-fever-gold no-underline hover:underline" href={href("blog")}>Blog</a>
-                <a className="text-fever-gold no-underline hover:underline" href={REDDIT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">r/pow_fruit_dev</a>
-              </nav>
-            </div>
-          </footer>
+          <main id="main-content" className="flex flex-1 flex-col gap-section overflow-x-clip pb-section [&>*:first-child]:mt-0">{children}</main>
+          <Footer />
         </div>
         <Scripts />
       </body>

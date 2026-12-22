@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { collectionGames, gamePageHref } from "../site";
+import { useMemo, useState, type CSSProperties } from "react";
+import { collectionGames, gamePageHref, href } from "../site";
 import { IconExternal, IconSearch } from "./Icons";
 import { GameBadges } from "./Badges";
 
@@ -11,6 +11,20 @@ const gameTags: Record<string, string[]> = {
   "star-dash": ["runner"],
   "memory-melody": ["memory"],
 };
+
+/** Cover art per game. POW! FRUIT: real-render screenshots crossfading.
+ *  Coming-soon titles: candy gradient + emoji, clearly not screenshots. */
+const covers: Record<string, { emoji: string; a: string; b: string }> = {
+  "beat-bakery": { emoji: "🧁", a: "#ff9ec7", b: "#7b5cff" },
+  "bubble-pop-panic": { emoji: "🫧", a: "#18c8e8", b: "#6347ff" },
+  "star-dash": { emoji: "⭐", a: "#ffc82c", b: "#ff2e88" },
+  "memory-melody": { emoji: "🎵", a: "#7b5cff", b: "#18c8e8" },
+};
+const powShots = [
+  { src: "blog/pow-fruit-fever.webp", alt: "POW! FRUIT gameplay screenshot: FEVER x2, punching fruit circles with a cheering crowd" },
+  { src: "blog/pow-fruit-home.webp", alt: "POW! FRUIT home screen screenshot: round-faced cat boxer mascot and level select" },
+  { src: "blog/pow-fruit-endless.webp", alt: "POW! FRUIT endless mode screenshot: draining score gauge and fruit circles" },
+];
 
 const filters = [
   { id: "all", label: "All" },
@@ -112,44 +126,63 @@ export function Collection({
               data-reveal-delay={gi * 80}
               id={`game-${g.slug}`}
               hidden={!visibleSlugs.has(g.slug)}
-              className={`tilt-card comic-shadow flex h-full flex-col justify-between gap-gutter-md rounded-xl border-2 border-ink bg-surface-lowest p-gutter-lg ${
-                playable ? "halftone-pink" : ""
-              }`}
+              className="game-card tilt-card comic-shadow flex h-full flex-col rounded-xl border-2 border-ink bg-surface-lowest"
             >
-              <div className="flex flex-col gap-gutter-xs">
-                <div className="flex items-center justify-between gap-gutter-sm">
-                  <span
-                    className={`font-label text-label-sm ${
-                      playable ? "text-primary" : "text-secondary"
-                    }`}
-                  >
-                    {g.genre.toUpperCase()}
-                  </span>
+              <div className="game-cover">
+                <span className="cover-badges">
                   <GameBadges playable={playable} />
-                </div>
-                <h3 className="font-headline text-headline-md text-on-surface">{g.name}</h3>
-                <p className="font-body text-body-md text-on-surface-variant">{g.blurb}</p>
-              </div>
-              {playable ? (
-                <div className="flex items-center gap-gutter-sm">
-                  <a href={playHref} className="btn-primary flex-1 py-gutter-xs text-label-md">
-                    Load in Stage
-                  </a>
-                  <a
-                    href={gamePageHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${g.name} in a new tab`}
-                    className="inline-flex items-center justify-center rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-md text-on-surface no-underline"
-                  >
-                    <IconExternal className="text-title-md" />
-                  </a>
-                </div>
-              ) : (
-                <span className="self-start rounded-full border-2 border-ink bg-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-secondary-container">
-                  Coming Soon
                 </span>
-              )}
+                {playable ? (
+                  powShots.map((shot) => (
+                    <img
+                      key={shot.src}
+                      src={href(shot.src)}
+                      width={720}
+                      height={1280}
+                      loading="lazy"
+                      alt={shot.alt}
+                      className="cover-slide"
+                    />
+                  ))
+                ) : (
+                  <div
+                    className="cover-soon"
+                    role="img"
+                    aria-label={`${g.name} coming soon cover art`}
+                    style={{ "--cover-a": covers[g.slug]?.a, "--cover-b": covers[g.slug]?.b } as CSSProperties}
+                  >
+                    <span className="cover-emoji" aria-hidden="true">{covers[g.slug]?.emoji ?? "🎮"}</span>
+                    <span className="badge-sticker bg-ink text-fever-gold">COMING SOON</span>
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col gap-gutter-sm p-gutter-lg">
+                <span className={`font-label text-label-sm ${playable ? "text-primary" : "text-secondary"}`}>
+                  {g.genre.toUpperCase()}
+                </span>
+                <h3 className="font-headline text-headline-md text-on-surface">{g.name}</h3>
+                <p className="flex-1 font-body text-body-md text-on-surface-variant">{g.blurb}</p>
+                {playable ? (
+                  <div className="flex items-center gap-gutter-sm pt-gutter-xs">
+                    <a href={playHref} className="btn-primary flex-1 py-gutter-xs text-label-md">
+                      ▶ Play now
+                    </a>
+                    <a
+                      href={gamePageHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${g.name} in a new tab`}
+                      className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-md text-on-surface no-underline hover:bg-surface-low"
+                    >
+                      <IconExternal className="text-title-md" />
+                    </a>
+                  </div>
+                ) : (
+                  <span className="self-start rounded-full border-2 border-ink bg-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-secondary-container">
+                    In the oven 🧑‍🍳
+                  </span>
+                )}
+              </div>
             </article>
           );
         })}

@@ -70,12 +70,12 @@ function BlogArticle() {
   const { post: p } = Route.useLoaderData();
   const others = blogPosts.filter((x) => x.slug !== p.slug).slice(0, 3);
   return (
-    <article className="mx-auto w-full max-w-4xl px-gutter-md lg:px-gutter-lg">
+    <article className="mx-auto flex w-full max-w-4xl flex-col gap-gutter-lg px-gutter-md pt-gutter-lg lg:px-gutter-lg">
       <nav aria-label="Breadcrumb" className="pb-gutter-md font-label text-label-sm text-on-surface-variant">
         <a href={href("/")}>Home</a> / <a href={href("blog")}>Blog</a> /{" "}
         <span aria-current="page">{p.tags[0]}</span>
       </nav>
-      <header className="flex flex-col gap-gutter-sm pb-gutter-lg text-center">
+      <header className="page-hero flex flex-col gap-gutter-sm">
         <h1 className="text-balance font-display text-display-md-mobile text-on-surface lg:text-display-md">
           {p.title}
         </h1>
@@ -120,18 +120,21 @@ function BlogArticle() {
         <h2 className="pb-gutter-md font-headline text-headline-lg text-on-surface">
           More from the blog
         </h2>
-        <ul className="flex flex-col gap-gutter-sm">
+        <div className="candy-grid">
           {others.map((o) => (
-            <li key={o.slug}>
-              <a
-                className="font-body text-body-lg text-primary underline underline-offset-2"
-                href={href(`blog/${o.slug}`)}
-              >
-                {o.title}
+            <article key={o.slug} className="game-card comic-shadow flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest">
+              <a href={href(`blog/${o.slug}`)} aria-label={o.title}>
+                <img src={href(o.image.src)} width={o.image.width} height={o.image.height} loading="lazy" alt={o.image.alt} className="aspect-[16/9] w-full object-cover object-center" />
               </a>
-            </li>
+              <div className="flex flex-1 flex-col gap-gutter-sm p-gutter-md">
+                <h3 className="font-headline text-title-lg text-on-surface">
+                  <a className="no-underline hover:underline" href={href(`blog/${o.slug}`)}>{o.title}</a>
+                </h3>
+                <p className="font-body text-body-md text-on-surface-variant">{o.description}</p>
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
     </article>
   );

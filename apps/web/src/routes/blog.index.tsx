@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { blogPosts } from "../blog";
 import { breadcrumbJsonLd, canonical, href, pageMeta } from "../site";
+import { PageHero } from "../components/PageHero";
 
 const title = "POW! ARCADE Blog — Mini Game Dev Notes & HTML5 Monetization";
 const description =
@@ -46,21 +47,18 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndex() {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-gutter-md lg:px-gutter-lg">
-      <section className="text-center">
-        <h1 className="font-display text-display-md-mobile text-on-surface lg:text-display-md">
-          Dev Blog
-        </h1>
-        <p className="mx-auto max-w-2xl font-body text-body-lg text-on-surface-variant">
-          How the collection is designed, built and (hopefully) monetized —
-          plus guides for the games themselves.
-        </p>
-      </section>
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-gutter-md pt-gutter-lg lg:px-gutter-lg">
+      <PageHero
+        kicker="✍️ DEV BLOG"
+        emoji="📝"
+        title="Dev Blog"
+        lead="How the collection is designed, built and (hopefully) monetized — plus guides for the games themselves."
+      />
       <section className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
         {blogPosts.map((p) => (
           <article
             key={p.slug}
-            className="comic-shadow flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest"
+            className="game-card comic-shadow flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest"
           >
             <a href={href(`blog/${p.slug}`)} aria-label={p.title}>
               <img
