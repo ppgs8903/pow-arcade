@@ -162,6 +162,21 @@ export const gameJsonLd = {
   isPartOf: { "@type": "WebSite", name: SITE_NAME, url: canonical("/") },
 };
 
+export const videoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "POW! FRUIT gameplay video — punch the fruit, chase FEVER",
+  description:
+    "18 seconds of real POW! FRUIT gameplay recorded from the game: tap, mash, hold, swipe and drag fruit circles, dodge bombs, trigger FEVER x2 and build combos across six levels plus endless mode. Free in your browser, no download.",
+  thumbnailUrl: `${SITE_URL}/video/pow-fruit-poster.webp`,
+  uploadDate: "2026-12-22",
+  duration: "PT18S",
+  contentUrl: `${SITE_URL}/video/pow-fruit-promo.mp4`,
+  embedUrl: canonical("/pow-fruit"),
+  inLanguage: "en",
+  isFamilyFriendly: true,
+};
+
 export const faqItems = [
   {
     q: "What is POW! ARCADE?",

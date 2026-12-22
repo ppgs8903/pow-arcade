@@ -1,15 +1,81 @@
-import { useState } from "react";
-import { href } from "../site";
+import { useEffect, useRef, useState } from "react";
+import { collectionGames, href } from "../site";
+import { GameBadges } from "./Badges";
 import { IconClose, IconMenu, IconPlay } from "./Icons";
 
 const links = [
-  { label: "Games", href: href("games") },
-  { label: "POW! FRUIT", href: href("pow-fruit") },
   { label: "How to Play", href: href("how-to-play") },
   { label: "Platforms", href: href("platforms") },
   { label: "FAQ", href: href("faq") },
   { label: "Blog", href: href("blog") },
 ];
+
+/** Games dropdown: POW! FRUIT playable + roadmap titles. Real <a href> items
+ *  (crawlable), Escape / click-outside closes, aria-expanded on the button. */
+function GamesDropdown() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex min-h-11 items-center gap-1 font-label text-label-md text-inverse-on-surface hover:text-fever-gold"
+      >
+        Games <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      {open && (
+        <div className="comic-shadow absolute left-0 top-full z-40 mt-2 w-72 rounded-xl border-2 border-ink bg-surface-lowest p-gutter-sm text-on-surface">
+          {collectionGames.map((g) => {
+            const playable = g.status === "playable";
+            return (
+              <a
+                key={g.slug}
+                href={playable ? href("pow-fruit") : href("games") + `#game-${g.slug}`}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center justify-between gap-gutter-sm rounded-lg px-gutter-sm py-gutter-xs no-underline hover:bg-surface-low"
+              >
+                <span>
+                  <span className="block font-headline text-label-lg text-on-surface">{g.name}</span>
+                  <span className="block font-body text-label-sm text-on-surface-variant">
+                    {playable ? "Playable now" : "Coming soon"} · {g.genre}
+                  </span>
+                </span>
+                <GameBadges playable={playable} />
+              </a>
+            );
+          })}
+          <a
+            href={href("games")}
+            onClick={() => setOpen(false)}
+            className="mt-1 block rounded-lg border-t-2 border-ink px-gutter-sm py-gutter-sm font-label text-label-md text-primary no-underline hover:bg-surface-low"
+          >
+            All games →
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -31,6 +97,7 @@ export function Header() {
 
         {/* Desktop nav */}
         <nav aria-label="Primary" className="hidden items-center gap-gutter-lg md:flex">
+          <GamesDropdown />
           {links.map((l) => (
             <a
               key={l.label}
@@ -77,6 +144,21 @@ export function Header() {
           aria-label="Mobile Navigation"
           className="flex flex-col gap-gutter-sm border-t-2 border-ink bg-surface-lowest px-gutter-md py-gutter-md text-on-surface md:hidden"
         >
+          <span className="px-gutter-md font-label text-label-sm text-on-surface-variant">GAMES</span>
+          {collectionGames.map((g) => {
+            const playable = g.status === "playable";
+            return (
+              <a
+                key={g.slug}
+                href={playable ? href("pow-fruit") : href("games") + `#game-${g.slug}`}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center justify-between gap-gutter-sm rounded-lg px-gutter-md py-gutter-xs font-label text-label-lg text-on-surface no-underline hover:bg-surface-low"
+              >
+                <span>{g.name}</span>
+                <GameBadges playable={playable} />
+              </a>
+            );
+          })}
           {links.map((l) => (
             <a
               key={l.label}

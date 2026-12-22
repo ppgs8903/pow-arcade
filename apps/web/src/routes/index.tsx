@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HeroCarousel } from "../components/HeroCarousel";
+import { BigHero } from "../components/BigHero";
 import { PlayStage } from "../components/PlayStage";
 import { Collection } from "../components/Collection";
+import { MotionFX } from "../components/MotionFX";
+import { PromoVideo } from "../components/PromoVideo";
 import {
   REDDIT_COMMUNITY_URL,
   SITE_DESCRIPTION,
@@ -12,6 +14,7 @@ import {
   gameJsonLd,
   href,
   pageMeta,
+  videoJsonLd,
   websiteJsonLd,
 } from "../site";
 
@@ -23,6 +26,7 @@ export const Route = createFileRoute("/")({
       { type: "application/ld+json", children: JSON.stringify(websiteJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(collectionJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(gameJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(videoJsonLd) },
     ],
   }),
   component: HomePage,
@@ -33,11 +37,13 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <>
-      <HeroCarousel />
+      <MotionFX />
+      <BigHero />
+      <PromoVideo />
       <PlayStage />
       <Collection />
 
-      <section className="site-prose comic-shadow mx-auto w-full max-w-7xl rounded-xl border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-md lg:px-gutter-xl">
+      <section data-reveal className="site-prose comic-shadow mx-auto w-full max-w-7xl rounded-xl border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-md lg:px-gutter-xl">
         <h2>Why play mini games in your browser?</h2>
         <ul>
           <li><strong>No download, no sign-up</strong> — open the page and you are playing in seconds, on phone or desktop.</li>

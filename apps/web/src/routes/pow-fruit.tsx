@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlayStage } from "../components/PlayStage";
 import { GuideSection } from "../components/GuideSection";
+import { MotionFX } from "../components/MotionFX";
+import { PromoVideo } from "../components/PromoVideo";
 import {
   REDDIT_COMMUNITY_URL,
   breadcrumbJsonLd,
@@ -9,6 +11,7 @@ import {
   gameJsonLd,
   href,
   pageMeta,
+  videoJsonLd,
 } from "../site";
 
 const title = "POW! FRUIT — Play Free Online | POW! ARCADE";
@@ -21,6 +24,7 @@ export const Route = createFileRoute("/pow-fruit")({
     links: [{ rel: "canonical", href: canonical("/pow-fruit") }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(gameJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(videoJsonLd) },
       {
         type: "application/ld+json",
         children: JSON.stringify(breadcrumbJsonLd("POW! FRUIT", "/pow-fruit")),
@@ -47,7 +51,9 @@ function PowFruitPage() {
         </p>
       </section>
 
+      <MotionFX />
       <PlayStage />
+      <PromoVideo compact />
       <GuideSection />
 
       <section className="site-prose comic-shadow mx-auto w-full max-w-7xl rounded-xl border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-md lg:px-gutter-xl">
