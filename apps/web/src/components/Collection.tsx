@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { collectionGames, gamePageHref } from "../site";
 import { IconExternal, IconSearch } from "./Icons";
+import { GameBadges } from "./Badges";
 
 /** Genre filter tags per game slug (roadmap titles carry one, POW! FRUIT has two). */
 const gameTags: Record<string, string[]> = {
@@ -101,13 +102,17 @@ export function Collection({
       </div>
 
       <div id="games-grid" className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
-        {collectionGames.map((g) => {
+        {collectionGames.map((g, gi) => {
           const playable = g.status === "playable";
           return (
             <article
               key={g.slug}
+              data-tilt
+              data-reveal
+              data-reveal-delay={gi * 80}
+              id={`game-${g.slug}`}
               hidden={!visibleSlugs.has(g.slug)}
-              className={`comic-shadow flex h-full flex-col justify-between gap-gutter-md rounded-xl border-2 border-ink bg-surface-lowest p-gutter-lg ${
+              className={`tilt-card comic-shadow flex h-full flex-col justify-between gap-gutter-md rounded-xl border-2 border-ink bg-surface-lowest p-gutter-lg ${
                 playable ? "halftone-pink" : ""
               }`}
             >
@@ -120,11 +125,7 @@ export function Collection({
                   >
                     {g.genre.toUpperCase()}
                   </span>
-                  {playable && (
-                    <span className="whitespace-nowrap rounded-full border-2 border-ink bg-primary-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary-container">
-                      Playable Now
-                    </span>
-                  )}
+                  <GameBadges playable={playable} />
                 </div>
                 <h3 className="font-headline text-headline-md text-on-surface">{g.name}</h3>
                 <p className="font-body text-body-md text-on-surface-variant">{g.blurb}</p>
