@@ -15,6 +15,8 @@ import { Route as GamesRouteImport } from './routes/games'
 import { Route as HowToPlayRouteImport } from './routes/how-to-play'
 import { Route as PlatformsRouteImport } from './routes/platforms'
 import { Route as PowFruitRouteImport } from './routes/pow-fruit'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
@@ -48,6 +50,16 @@ const PowFruitRoute = PowFruitRouteImport.update({
   path: '/pow-fruit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -66,6 +78,8 @@ export interface FileRoutesByFullPath {
   '/how-to-play': typeof HowToPlayRoute
   '/platforms': typeof PlatformsRoute
   '/pow-fruit': typeof PowFruitRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -76,6 +90,8 @@ export interface FileRoutesByTo {
   '/how-to-play': typeof HowToPlayRoute
   '/platforms': typeof PlatformsRoute
   '/pow-fruit': typeof PowFruitRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -87,6 +103,8 @@ export interface FileRoutesById {
   '/how-to-play': typeof HowToPlayRoute
   '/platforms': typeof PlatformsRoute
   '/pow-fruit': typeof PowFruitRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -99,6 +117,8 @@ export interface FileRouteTypes {
     | '/how-to-play'
     | '/platforms'
     | '/pow-fruit'
+    | '/privacy'
+    | '/terms'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +129,8 @@ export interface FileRouteTypes {
     | '/how-to-play'
     | '/platforms'
     | '/pow-fruit'
+    | '/privacy'
+    | '/terms'
     | '/blog/$slug'
     | '/blog'
   id:
@@ -119,6 +141,8 @@ export interface FileRouteTypes {
     | '/how-to-play'
     | '/platforms'
     | '/pow-fruit'
+    | '/privacy'
+    | '/terms'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -130,6 +154,8 @@ export interface RootRouteChildren {
   HowToPlayRoute: typeof HowToPlayRoute
   PlatformsRoute: typeof PlatformsRoute
   PowFruitRoute: typeof PowFruitRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -178,6 +204,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PowFruitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -202,6 +242,8 @@ const rootRouteChildren: RootRouteChildren = {
   HowToPlayRoute: HowToPlayRoute,
   PlatformsRoute: PlatformsRoute,
   PowFruitRoute: PowFruitRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
 }

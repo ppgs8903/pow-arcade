@@ -3,6 +3,8 @@ import { PlayStage } from "../components/PlayStage";
 import { GuideSection } from "../components/GuideSection";
 import { MotionFX } from "../components/MotionFX";
 import { PromoVideo } from "../components/PromoVideo";
+import { PageHero, ShotGallery } from "../components/PageHero";
+import { GameBadges } from "../components/Badges";
 import {
   REDDIT_COMMUNITY_URL,
   breadcrumbJsonLd,
@@ -37,23 +39,27 @@ export const Route = createFileRoute("/pow-fruit")({
 function PowFruitPage() {
   return (
     <>
-      <section className="mx-auto w-full max-w-7xl px-gutter-md pt-gutter-lg text-center lg:px-gutter-lg">
-        <p className="font-label text-label-sm text-primary">
-          FEATURED GAME #1 · PLAYABLE NOW · FREE
-        </p>
-        <h1 className="text-balance font-display text-display-md-mobile text-on-surface lg:text-display-md">
-          POW! FRUIT — punch the fruit before the ring closes
-        </h1>
-        <p className="mx-auto max-w-2xl text-pretty font-body text-body-lg text-on-surface-variant">
-          A 30-second reflex arcade game: tap, mash, hold, swipe and drag
-          fruit circles, never tap the bomb, and chase FEVER double score
-          through six levels plus endless survival.
-        </p>
-      </section>
+      <div className="mx-auto w-full max-w-7xl px-gutter-md pt-gutter-lg lg:px-gutter-lg">
+        <PageHero
+          kicker="FEATURED GAME #1 · PLAYABLE NOW · FREE"
+          emoji="🍓"
+          title="POW! FRUIT — punch the fruit before the ring closes"
+          lead="A 30-second reflex arcade game: tap, mash, hold, swipe and drag fruit circles, never tap the bomb, and chase FEVER double score through six levels plus endless survival."
+        >
+          <p className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-md">
+            <GameBadges playable />
+            <a href="#play-stage" className="btn-primary">▶ Play free now</a>
+          </p>
+        </PageHero>
+      </div>
 
       <MotionFX />
       <PlayStage />
       <PromoVideo compact />
+      <section aria-label="POW! FRUIT screenshots" className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-md px-gutter-md lg:px-gutter-lg">
+        <h2 className="text-center font-display text-headline-lg text-on-surface">📸 Screenshots</h2>
+        <ShotGallery base={href} />
+      </section>
       <GuideSection />
 
       <section className="site-prose comic-shadow mx-auto w-full max-w-7xl rounded-xl border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-md lg:px-gutter-xl">
@@ -88,15 +94,22 @@ function PowFruitPage() {
           </figcaption>
         </figure>
         <h3>Six levels plus endless survival</h3>
-        <ul>
-          <li><strong>Circle Pop</strong> — pure tap circles to learn the rings.</li>
-          <li><strong>Mash Madness</strong> — golden fruit that needs repeated taps, evenly spaced, never more than one at a time.</li>
-          <li><strong>Hold &amp; Drag</strong> — charge holds and drag fruit to the star.</li>
-          <li><strong>Swipe Slice</strong> — directional swipes.</li>
-          <li><strong>Bomb Party</strong> — everything mixed, with bombs.</li>
-          <li><strong>Dopamine Finale</strong> — the densest mix at 148 BPM.</li>
-          <li><strong>Endless mode</strong> — your score constantly drains; at zero the run ends. How long can you survive?</li>
-        </ul>
+        <div className="candy-grid" style={{ margin: "16px 0" }}>
+          {[
+            ["1 · Circle Pop", "Pure tap circles to learn the rings."],
+            ["2 · Mash Madness", "Golden fruit that needs repeated taps, evenly spaced, never more than one at a time."],
+            ["3 · Hold & Drag", "Charge holds and drag fruit to the star."],
+            ["4 · Swipe Slice", "Directional swipes."],
+            ["5 · Bomb Party", "Everything mixed, with bombs."],
+            ["6 · Dopamine Finale", "The densest mix at 148 BPM."],
+            ["♾️ Endless mode", "Your score constantly drains; at zero the run ends. How long can you survive?"],
+          ].map(([name, text]) => (
+            <article key={name} className="candy-card tint-gold">
+              <h3 style={{ marginTop: 0 }}>{name}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
         <h2>POW! FRUIT questions</h2>
         {faqItems.slice(3, 5).map((f) => (
           <article key={f.q}>

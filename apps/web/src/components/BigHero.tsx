@@ -33,7 +33,7 @@ const stickers = [
  *  cursor parallax on fine pointers. Motion, no flashing. */
 export function BigHero() {
   return (
-    <>
+    <div className="w-full min-w-0">
       <section className="hero-bg relative overflow-hidden border-b-2 border-ink">
         <div aria-hidden="true" data-parallax="0.18" className="hero-layer-bg" />
         {stickers.map((s) => (
@@ -50,7 +50,7 @@ export function BigHero() {
           </span>
         ))}
 
-        <div className="relative mx-auto grid min-h-[calc(100svh-64px)] w-full max-w-7xl grid-cols-1 items-center gap-gutter-lg px-gutter-md py-gutter-xl lg:grid-cols-12 lg:px-gutter-lg">
+        <div className="hero-grid relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-gutter-lg px-gutter-md py-gutter-xl lg:grid-cols-12 lg:px-gutter-lg">
           <div data-parallax="0.06" data-cursor="4" className="flex flex-col items-start gap-gutter-md lg:col-span-7">
             <div className="flex flex-wrap items-center gap-gutter-sm">
               <span className="inline-flex items-center gap-gutter-xs rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface">
@@ -128,6 +128,6 @@ export function BigHero() {
         </div>
       </section>
       <Marquee />
-    </>
+    </div>
   );
 }
