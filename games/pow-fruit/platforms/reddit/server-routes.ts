@@ -26,7 +26,7 @@ export function registerPowFruitRoutes(app: Hono) {
 
   app.post("/api/save", async (c) => {
     if (!context.userId) return c.json({ ok: true });
-    const body = await c.req.json().catch(() => null);
+    const body = await c.req.json<{ data?: unknown }>().catch(() => null);
     const data = body?.data;
     if (typeof data === "string" && data.length < 20_000) {
       try {
@@ -41,7 +41,7 @@ export function registerPowFruitRoutes(app: Hono) {
 
   app.post("/api/score", async (c) => {
     if (!context.userId) return c.json({ ok: true });
-    const body = await c.req.json().catch(() => null);
+    const body = await c.req.json<{ score?: unknown }>().catch(() => null);
     const score = body?.score;
     // Sanity cap: a perfect level/endless peak stays well under this.
     if (typeof score === "number" && Number.isFinite(score) && score > 0 && score <= 200_000) {
@@ -54,7 +54,7 @@ export function registerPowFruitRoutes(app: Hono) {
   });
 
   app.post("/api/event", async (c) => {
-    const body = await c.req.json().catch(() => ({}));
+    const body = await c.req.json<{ name?: unknown }>().catch(() => null);
     const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "unknown";
     console.log("[pow-fruit event]", name);
     return c.json({ ok: true });
