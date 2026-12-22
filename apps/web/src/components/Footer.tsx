@@ -6,6 +6,7 @@ import {
   FOOTER_GAME_LINKS,
   FRIEND_LINKS,
   LEGAL_LINKS,
+  PLAYGAMA_URL,
   REDDIT_COMMUNITY_URL,
   href,
 } from "../site";
@@ -59,6 +60,11 @@ export function Footer() {
               <li key={l.path}><a href={href(l.path)}>{l.label}</a></li>
             ))}
             <li><ContactLink>Contact us ✉️</ContactLink></li>
+            <li>
+              <a href={PLAYGAMA_URL} target="_blank" rel="noopener noreferrer">
+                Play POW! FRUIT on Playgama
+              </a>
+            </li>
             <li>
               <a href={REDDIT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
                 r/pow_fruit_dev on Reddit

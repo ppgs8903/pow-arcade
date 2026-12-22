@@ -11,6 +11,10 @@
 
 ▶️ 宣传视频（18 秒真实玩法）：[games/pow-fruit/docs/assets/promo.mp4](games/pow-fruit/docs/assets/promo.mp4)
 
+**在线玩：** [官网 /games/pow-fruit/](https://ppgs8903.github.io/pow-arcade/games/pow-fruit/) ·
+[Playgama](https://playgama.ai/play/2fticbv7m36ly5) ·
+[Reddit 社区 r/pow_fruit_dev](https://www.reddit.com/r/pow_fruit_dev/)
+
 ## 目录结构
 
 ```
@@ -33,7 +37,7 @@ pow-arcade/
 | 包 | 说明 | 文档 |
 |---|---|---|
 | [apps/web](apps/web/README.md) | POW! ARCADE 集合站：落地页、游戏墙、`/games`、`/how-to-play`、`/faq`，SEO/GEO/长尾词，游戏页内可玩 | [README](apps/web/README.md) |
-| [games/pow-fruit](games/pow-fruit/README.md) | POW! FRUIT 游戏本体：引擎/渲染/音频/难度算法/i18n/素材，独立打包 web/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize/单文件 | [README](games/pow-fruit/README.md) · [Reddit](games/pow-fruit/platforms/reddit/README.md) · [YouTube](games/pow-fruit/platforms/youtube/README.md) |
+| [games/pow-fruit](games/pow-fruit/README.md) | POW! FRUIT 游戏本体：引擎/渲染/音频/难度算法/i18n/素材，独立打包 web/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize/单文件 | [README](games/pow-fruit/README.md) · [Playgama](games/pow-fruit/platforms/playgama/README.md) · [Reddit](games/pow-fruit/platforms/reddit/README.md) · [YouTube](games/pow-fruit/platforms/youtube/README.md) |
 | [packages/platform](packages/platform/README.md) | `PlatformAdapter` 接口 + 8 个平台适配器（web/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize），所有游戏共用 | [README](packages/platform/README.md) |
 
 ## 命令速查
@@ -48,13 +52,16 @@ pow-arcade/
 | `npm run build:game:pow-fruit:web` | 游戏 Web 版（静态站） | `games/pow-fruit/dist/` |
 | `npm run build:game:pow-fruit:reddit` | 游戏 Reddit/Devvit 版 | `games/pow-fruit/dist-reddit/` |
 | `npm run build:game:pow-fruit:youtube` | 游戏 YouTube Playables 版 | `games/pow-fruit/dist-youtube/` |
-| `npm run build:game:pow-fruit:single` | 游戏 CrazyGames 版 | `npm run build:game:pow-fruit:crazygames` | `games/pow-fruit/dist-crazygames/` |
+| `npm run build:game:pow-fruit:single` | 游戏单文件 HTML（双击/手机可开） | `games/pow-fruit/dist-single/pow-fruit.html` |
+| `npm run build:game:pow-fruit:crazygames` | 游戏 CrazyGames 版 | `games/pow-fruit/dist-crazygames/` |
 | 游戏 Poki 版 | `npm run build:game:pow-fruit:poki` | `games/pow-fruit/dist-poki/` |
 | 游戏 Playgama 版 | `npm run build:game:pow-fruit:playgama` | `games/pow-fruit/dist-playgama/` |
 | 游戏 GamePix 版 | `npm run build:game:pow-fruit:gamepix` | `games/pow-fruit/dist-gamepix/` |
 | 游戏 GameMonetize 版 | `npm run build:game:pow-fruit:gamemonetize` | `games/pow-fruit/dist-gamemonetize/` |
-| 游戏单文件 HTML（双击/手机可开） | `games/pow-fruit/dist-single/pow-fruit.html` |
 | `npm run package:game:pow-fruit:reddit` | Reddit 上架包（图标/文案/清单/构建） | `games/pow-fruit-reddit-package.zip` |
+| `npm run package:game:pow-fruit:playgama` | Playgama 上架包（game.zip + 封面 + 截图 + 文案） | `games/pow-fruit-playgama-package.zip` |
+| `npm run media:covers` | 重生成门户封面（CrazyGames 800×1200 / Playgama 1080×1920 等） | `games/pow-fruit/platforms/*/assets/` |
+| `npm run media:audio`（在 games/pow-fruit 内） | 离线渲染 BGM/音效为 mp3（门户审核要求真实音频文件） | `games/pow-fruit/src/assets/audio/` |
 | `npm run media:promo` | 重录宣传视频+截图（真实玩法渲染） | `games/pow-fruit/docs/assets/` |
 | `npm run media:og` | 重生成 OG 分享图（圆脸角色） | `apps/web/public/og-image.png` |
 | `npm run typecheck` | 全仓类型检查 | — |
@@ -73,7 +80,7 @@ pow-arcade/
 
 | CrazyGames | `build:game:<slug>:crazygames` | 见 [games/pow-fruit/platforms/crazygames/README.md](games/pow-fruit/platforms/crazygames/README.md) |
 | Poki | `build:game:<slug>:poki` | 见 [games/pow-fruit/platforms/poki/README.md](games/pow-fruit/platforms/poki/README.md) |
-| Playgama | `build:game:<slug>:playgama` | 见 [games/pow-fruit/platforms/playgama/README.md](games/pow-fruit/platforms/playgama/README.md) |
+| Playgama（已上线） | `build:game:<slug>:playgama` + `package:game:<slug>:playgama` | 通过 Playgama MCP 上传 zip/封面/截图/Trailer 后控制台 Publish for qualification；线上：https://playgama.ai/play/2fticbv7m36ly5 ；见 [games/pow-fruit/platforms/playgama/README.md](games/pow-fruit/platforms/playgama/README.md) |
 | GamePix | `build:game:<slug>:gamepix` | 见 [games/pow-fruit/platforms/gamepix/README.md](games/pow-fruit/platforms/gamepix/README.md) |
 | GameMonetize | `build:game:<slug>:gamemonetize` | 见 [games/pow-fruit/platforms/gamemonetize/README.md](games/pow-fruit/platforms/gamemonetize/README.md) |
 
@@ -115,6 +122,7 @@ Web 包里不带任何门户平台的 SDK 和 key（构建后可 grep 验证）�
 - [packages/platform/README.md](packages/platform/README.md) — 平台适配层
 - [docs/adding-a-game.md](docs/adding-a-game.md) — 加新游戏指南
 - [games/pow-fruit/platforms/reddit/LISTING.md](games/pow-fruit/platforms/reddit/LISTING.md) — Reddit 上架文案
+- [games/pow-fruit/platforms/playgama/README.md](games/pow-fruit/platforms/playgama/README.md) — Playgama 集成、审核要求与上架流程
 
 ## License
 

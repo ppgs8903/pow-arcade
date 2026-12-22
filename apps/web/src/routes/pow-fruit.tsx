@@ -6,6 +6,7 @@ import { PromoVideo } from "../components/PromoVideo";
 import { PageHero, ShotGallery } from "../components/PageHero";
 import { GameBadges } from "../components/Badges";
 import {
+  PLAYGAMA_URL,
   REDDIT_COMMUNITY_URL,
   breadcrumbJsonLd,
   canonical,
@@ -120,6 +121,9 @@ function PowFruitPage() {
         <p>
           <a href={href("how-to-play")}>Full how-to-play guide</a> ·{" "}
           <a href={href("games")}>More mini games in the collection</a> ·{" "}
+          <a href={PLAYGAMA_URL} target="_blank" rel="noopener noreferrer">
+            Play on Playgama
+          </a> ·{" "}
           <a href={REDDIT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
             Community &amp; high scores on Reddit
           </a>

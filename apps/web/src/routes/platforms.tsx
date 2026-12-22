@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  PLAYGAMA_URL,
   REDDIT_COMMUNITY_URL,
   breadcrumbJsonLd,
   canonical,
@@ -8,9 +9,9 @@ import {
 } from "../site";
 import { PageHero } from "../components/PageHero";
 
-const title = "Where to Play POW! ARCADE — Browser & Reddit";
+const title = "Where to Play POW! ARCADE — Browser, Playgama & Reddit";
 const description =
-  "Play POW! ARCADE free in any browser today and join r/pow_fruit_dev on Reddit. CrazyGames, Poki and other portal editions are in preparation.";
+  "Play POW! ARCADE free in any browser today, on Playgama, and join r/pow_fruit_dev on Reddit. CrazyGames, Poki and other portal editions are in preparation.";
 
 export const Route = createFileRoute("/platforms")({
   head: () => ({
@@ -29,7 +30,6 @@ export const Route = createFileRoute("/platforms")({
 const portals = [
   { name: "CrazyGames", emoji: "🎮", tint: "tint-pink", note: "Portal edition prepared; submission in progress." },
   { name: "Poki", emoji: "🕹️", tint: "tint-cyan", note: "Curated partnership application in preparation." },
-  { name: "Playgama", emoji: "🌐", tint: "tint-violet", note: "Bridge build prepared for multi-portal distribution." },
   { name: "GamePix", emoji: "🧩", tint: "tint-gold", note: "SDK build prepared; store listing in preparation." },
   { name: "GameMonetize", emoji: "💰", tint: "tint-pink", note: "SDK build prepared; activation pending." },
   { name: "YouTube Playables", emoji: "▶️", tint: "tint-cyan", note: "Adapter prepared; not yet applied." },
@@ -45,7 +45,7 @@ function PlatformsPage() {
         lead="The collection is live in your browser right now — no download, no sign-up. Community and portal editions are rolling out next."
       />
 
-      <section className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
         <article className="candy-card tint-pink flex flex-col gap-gutter-sm">
           <span className="card-emoji" aria-hidden="true">🌐</span>
           <span className="font-label text-label-sm text-primary">● LIVE NOW</span>
@@ -75,6 +75,25 @@ function PlatformsPage() {
             className="btn-ghost mt-auto self-start"
           >
             Join r/pow_fruit_dev
+          </a>
+        </article>
+
+        <article className="candy-card tint-violet flex flex-col gap-gutter-sm">
+          <span className="card-emoji" aria-hidden="true">🌐</span>
+          <span className="font-label text-label-sm text-secondary">● LIVE NOW</span>
+          <h2>Playgama</h2>
+          <p>
+            Play POW! FRUIT on Playgama — the Bridge SDK edition that also
+            powers Playgama's partner network. Same game, portal saves and ads
+            handled by Playgama.
+          </p>
+          <a
+            href={PLAYGAMA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary mt-auto self-start"
+          >
+            ▶ Play on Playgama
           </a>
         </article>
       </section>

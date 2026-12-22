@@ -5,6 +5,7 @@ import { Collection } from "../components/Collection";
 import { MotionFX } from "../components/MotionFX";
 import { PromoVideo } from "../components/PromoVideo";
 import {
+  PLAYGAMA_URL,
   REDDIT_COMMUNITY_URL,
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -63,6 +64,9 @@ function HomePage() {
           <a href={href("how-to-play")}>How to play</a> ·{" "}
           <a href={href("platforms")}>Where to play &amp; community</a> ·{" "}
           <a href={href("faq")}>All FAQ</a> ·{" "}
+          <a href={PLAYGAMA_URL} target="_blank" rel="noopener noreferrer">
+            Play on Playgama
+          </a> ·{" "}
           <a href={REDDIT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
             r/pow_fruit_dev on Reddit
           </a>

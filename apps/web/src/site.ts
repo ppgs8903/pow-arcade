@@ -32,6 +32,7 @@ export const canonical = (path: string) =>
   SITE_URL + (path === "/" ? "/" : path.replace(/\/?$/, "/"));
 
 export const REDDIT_COMMUNITY_URL = "https://www.reddit.com/r/pow_fruit_dev/";
+export const PLAYGAMA_URL = "https://playgama.ai/play/2fticbv7m36ly5";
 
 /** ---- Site chrome config: the single source for Header/Footer ----
  *  Header.tsx / Footer.tsx are the only top-bar/bottom-bar components and
@@ -147,7 +148,7 @@ export const websiteJsonLd = {
   url: canonical("/"),
   description: SITE_DESCRIPTION,
   inLanguage: ["en", "zh-CN"],
-  sameAs: [REDDIT_COMMUNITY_URL, "https://github.com/ppgs8903/pow-arcade"],
+  sameAs: [REDDIT_COMMUNITY_URL, PLAYGAMA_URL, "https://github.com/ppgs8903/pow-arcade"],
 };
 
 export const collectionJsonLd = {
