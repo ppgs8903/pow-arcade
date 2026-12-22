@@ -10,7 +10,6 @@
     "games/*",
     "packages/*"
   ],
-  "workspaces": ["apps/*", "games/*", "packages/*"],
   "scripts": {
     "dev:web": "npm run dev -w @pow-arcade/web",
     "build:web": "npm run build -w @pow-arcade/web",
@@ -28,6 +27,7 @@
     "build:game:pow-fruit:poki": "npm run build:poki -w @pow-arcade/pow-fruit",
     "build:game:pow-fruit:playgama": "npm run build:playgama -w @pow-arcade/pow-fruit",
     "build:game:pow-fruit:gamepix": "npm run build:gamepix -w @pow-arcade/pow-fruit",
-    "build:game:pow-fruit:gamemonetize": "npm run build:gamemonetize -w @pow-arcade/pow-fruit"
+    "build:game:pow-fruit:gamemonetize": "npm run build:gamemonetize -w @pow-arcade/pow-fruit",
+    "package:game:pow-fruit:playgama": "npm run package:playgama -w @pow-arcade/pow-fruit"
   }
 }

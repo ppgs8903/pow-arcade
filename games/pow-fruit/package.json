@@ -29,7 +29,8 @@
     "build:gamepix": "vite build --config vite.config.ts --mode gamepix && node -e \"require('fs').renameSync('dist-gamepix/game.html','dist-gamepix/index.html')\"",
     "build:gamemonetize": "vite build --config vite.config.ts --mode gamemonetize && node -e \"require('fs').renameSync('dist-gamemonetize/game.html','dist-gamemonetize/index.html')\"",
     "media:covers": "esbuild scripts/make-covers.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-covers.bundle.mjs && node scripts/.make-covers.bundle.mjs",
-    "media:reddit-banner": "esbuild scripts/make-reddit-banner.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-reddit-banner.bundle.mjs && node scripts/.make-reddit-banner.bundle.mjs"
+    "media:reddit-banner": "esbuild scripts/make-reddit-banner.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-reddit-banner.bundle.mjs && node scripts/.make-reddit-banner.bundle.mjs",
+    "package:playgama": "node scripts/package-playgama.mjs"
   },
   "dependencies": {
     "i18next": "^27.2.16",

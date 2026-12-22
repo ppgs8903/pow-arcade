@@ -16,3 +16,6 @@ games/*-reddit-package*.zip
 scripts/.make-covers.bundle.mjs
 
 **/scripts/.*.bundle.mjs
+games/*-playgama-package/
+games/*-playgama-package*/
+games/*-playgama-package*.zip
