@@ -296,8 +296,45 @@ section[id], div[id="stage-cabinet"] { scroll-margin-top: 96px; }
 }
 [data-magnetic] { transition: transform .18s ease-out; will-change: transform; }
 .phone-frame {
-  width: min(300px, 78vw); padding: 10px; border: 3px solid #181424;
+  /* Width capped three ways so the 9:16 video never stretches tall:
+     320px design max, 78vw on phones, and derived from 78svh height cap
+     (inner width = frame - 26px padding/border). flex:none + fit-content
+     stop grid/flex stretch from pulling the frame taller than the video. */
+  width: min(320px, 78vw, calc((78svh - 26px) * 0.5625 + 26px));
+  height: fit-content; align-self: center; flex: none; margin-inline: auto;
+  padding: 10px; border: 3px solid #181424;
   border-radius: 38px; background: #181424; transform: rotate(-2deg);
+}
+.promo-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  max-height: calc(78svh - 26px); object-fit: cover; border-radius: 28px;
+  background: #181424;
+}
+.hero-shot {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+  max-height: 62svh; object-fit: cover; object-position: center;
+}
+.stage-frame-mobile {
+  position: relative; margin-inline: auto; overflow: hidden;
+  width: min(100%, 384px, calc(78svh * 0.5625)); height: auto; aspect-ratio: 9 / 16;
+  max-height: 78svh; align-self: center; flex: none;
+}
+.stage-frame-wide {
+  position: relative; margin-inline: auto; overflow: hidden;
+  width: min(100%, 896px, calc(78svh * 1.7778)); height: auto; aspect-ratio: 16 / 9;
+  max-height: 78svh; align-self: center; flex: none;
+}
+/* Blog covers: one ratio everywhere, face-safe crop (upper third). */
+.blog-cover { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #181424; }
+.blog-cover img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 28%;
+}
+/* Blog article hero: landscape banner crop, portrait shots never full-height. */
+.blog-hero-img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  max-height: 520px; object-fit: cover; object-position: center 30%;
+  margin-inline: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .kinetic-letter { animation: none !important; }
@@ -382,8 +419,9 @@ img, video, iframe { max-width: 100%; }
 .shot-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 @media (max-width: 640px) { .shot-gallery { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; } }
 .shot-gallery figure { margin: 0; }
+.shot-gallery { max-width: 880px; margin-inline: auto; }
 .shot-gallery img {
-  width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block;
+  width: 100%; height: auto; aspect-ratio: 9/16; max-height: 70svh; object-fit: cover; object-position: center 30%; display: block;
   border: 2px solid #181424; border-radius: 16px; box-shadow: 4px 4px 0 #181424;
 }
 .shot-gallery figure:nth-child(2) img { transform: rotate(1.5deg); }
@@ -428,7 +466,7 @@ img, video, iframe { max-width: 100%; }
   border-radius: 4px; background: linear-gradient(180deg, #ff2e88, #7b5cff);
 }
 .site-prose figure { margin: 20px 0; }
-.site-prose figure img { border: 2px solid #181424; border-radius: 16px; box-shadow: 5px 5px 0 #181424; width: 100%; height: auto; }
+.site-prose figure img { border: 2px solid #181424; border-radius: 16px; box-shadow: 5px 5px 0 #181424; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 560px; object-fit: cover; object-position: center; display: block; }
 .site-prose figcaption { text-align: center; font-size: .85rem; color: var(--color-on-surface-variant); margin-top: 8px; }
 
 /* Nav states: brand pink/violet, readable on dark header */

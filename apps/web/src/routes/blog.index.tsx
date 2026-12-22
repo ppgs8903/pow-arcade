@@ -58,16 +58,15 @@ function BlogIndex() {
         {blogPosts.map((p) => (
           <article
             key={p.slug}
-            className="game-card comic-shadow flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest"
+            className="game-card comic-shadow flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest"
           >
-            <a href={href(`blog/${p.slug}`)} aria-label={p.title}>
+            <a className="blog-cover" href={href(`blog/${p.slug}`)} aria-label={p.title}>
               <img
                 src={href(p.image.src)}
                 width={p.image.width}
                 height={p.image.height}
                 loading="lazy"
                 alt={p.image.alt}
-                className="aspect-[16/9] w-full object-cover object-center"
               />
             </a>
             <div className="flex flex-1 flex-col gap-gutter-sm p-gutter-lg">

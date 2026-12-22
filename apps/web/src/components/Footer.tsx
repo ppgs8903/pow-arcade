@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
-import { REDDIT_COMMUNITY_URL, href } from "../site";
+import {
+  CONTACT_BODY,
+  CONTACT_EMAIL_PARTS,
+  CONTACT_SUBJECT,
+  FOOTER_GAME_LINKS,
+  FRIEND_LINKS,
+  LEGAL_LINKS,
+  REDDIT_COMMUNITY_URL,
+  href,
+} from "../site";
 
 /** Contact link: the address is assembled in JS on mount so the plain
  *  address never appears in page text/HTML for scrapers. Clicking opens
@@ -7,11 +16,9 @@ import { REDDIT_COMMUNITY_URL, href } from "../site";
 function ContactLink({ children, className }: { children: string; className?: string }) {
   const [url, setUrl] = useState("#contact");
   useEffect(() => {
-    const addr = ["cypher8903", "protonmail.com"].join("@");
-    const subject = encodeURIComponent("POW! ARCADE feedback");
-    const body = encodeURIComponent(
-      "Hi POW! ARCADE team,\n\nGame / page:\nWhat happened:\nDevice & browser:\n\nThanks!",
-    );
+    const addr = CONTACT_EMAIL_PARTS.join("@");
+    const subject = encodeURIComponent(CONTACT_SUBJECT);
+    const body = encodeURIComponent(CONTACT_BODY);
     setUrl(`mailto:${addr}?subject=${subject}&body=${body}`);
   }, []);
   return (
@@ -39,20 +46,18 @@ export function Footer() {
         <nav className="footer-col" aria-label="Footer games">
           <h2>Games</h2>
           <ul>
-            <li><a href={href("games")}>All mini games</a></li>
-            <li><a href={href("pow-fruit")}>POW! FRUIT 🔥 NEW</a></li>
-            <li><a href={href("how-to-play")}>How to play</a></li>
-            <li><a href={href("platforms")}>Where to play</a></li>
-            <li><a href={href("blog")}>Dev blog</a></li>
-            <li><a href={href("faq")}>FAQ</a></li>
+            {FOOTER_GAME_LINKS.map((l) => (
+              <li key={l.path}><a href={href(l.path)}>{l.label}</a></li>
+            ))}
           </ul>
         </nav>
 
         <nav className="footer-col" aria-label="Footer legal and contact">
           <h2>Legal &amp; contact</h2>
           <ul>
-            <li><a href={href("privacy")}>Privacy Policy</a></li>
-            <li><a href={href("terms")}>Terms of Use</a></li>
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.path}><a href={href(l.path)}>{l.label}</a></li>
+            ))}
             <li><ContactLink>Contact us ✉️</ContactLink></li>
             <li>
               <a href={REDDIT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
@@ -65,11 +70,11 @@ export function Footer() {
         <nav className="footer-col" aria-label="Friends">
           <h2>Friends</h2>
           <ul>
-            <li>
-              <a href="https://meowstash.online/" target="_blank" rel="noopener">
-                MeowStash 🐱
-              </a>
-            </li>
+            {FRIEND_LINKS.map((l) => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noopener">{l.label}</a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

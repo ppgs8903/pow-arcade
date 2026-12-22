@@ -43,8 +43,8 @@ export function PlayStage() {
 
   const shellClass =
     aspect === "mobile"
-      ? "relative mx-auto aspect-[9/16] max-h-[680px] w-full max-w-sm overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest comic-shadow"
-      : "relative mx-auto aspect-[16/9] max-h-[680px] w-full max-w-4xl overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest comic-shadow";
+      ? "stage-frame-mobile rounded-xl border-2 border-ink bg-surface-lowest comic-shadow"
+      : "stage-frame-wide rounded-xl border-2 border-ink bg-surface-lowest comic-shadow";
 
   const tabOn =
     "min-h-11 rounded-full bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary";
