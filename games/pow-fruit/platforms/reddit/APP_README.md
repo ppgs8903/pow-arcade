@@ -25,7 +25,7 @@ rendering and Web Audio); the app ships no third-party assets.
 ## Controls
 
 - Touch / pointer only: tap, rapid-tap, press-and-hold, swipe, drag.
-- Keyboard on desktop: Space / Enter start, Escape pause.
+- Keyboard on desktop: Space / Enter start, P pause (Esc is not used).
 - Portrait 360×640 stage, scales to any phone or desktop webview.
 
 ## How it is built (Devvit Web)
