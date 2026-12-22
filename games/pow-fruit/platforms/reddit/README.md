@@ -47,3 +47,7 @@ cd <devvit项目路径> && npm install && npm run dev
 补 i18next 依赖、写 `.env` 的 `VITE_PLATFORM=reddit`
 （不写这个游戏会静默回退到 web 存档，云存档不生效）。
 改动的文件都有 `.pow-backup` 备份，脚本可重复跑。
+
+脚本还会把本游戏的 `APP_README.md`（每个游戏自己一份，放在
+`games/<slug>/platforms/reddit/`）写成 Devvit 项目根目录的 `README.md`——
+`npx devvit publish` 审核要求项目根目录必须有 app README。

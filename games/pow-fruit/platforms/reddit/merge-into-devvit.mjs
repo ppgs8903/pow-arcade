@@ -16,6 +16,7 @@
  *   5. .env               -> VITE_PLATFORM=reddit (+ default lang / api base)
  *                            Without this the game silently falls back to
  *                            the web adapter and cloud save never happens.
+ *   6. README.md          -> the game's App README (required by devvit publish)
  *
  * Afterwards:  cd <devvit-project> && npm install && npm run dev
  */
@@ -178,6 +179,19 @@ createRoot(document.getElementById("root")!).render(<Splash />);
   }
   writeFileSync(file, lines.filter((l, i) => l !== "" || i < lines.length - 1).join("\n").replace(/\n*$/, "\n"));
   log("  .env: VITE_PLATFORM=reddit (default English, /api base)");
+}
+
+/* 6. app README (devvit publish requires a README.md in the project root) */
+{
+  const src = join(here, "APP_README.md");
+  const dest = join(target, "README.md");
+  if (existsSync(src)) {
+    backup(dest);
+    copyFileSync(src, dest);
+    log("  README.md: app README written (required by devvit publish)");
+  } else {
+    warn("APP_README.md not found next to the merge script — add a README.md to the Devvit project before publish.");
+  }
 }
 
 log("\nDone. Next:\n  cd " + target + "\n  npm install\n  npm run dev   # playtest; check swipe/drag gestures on a real phone");

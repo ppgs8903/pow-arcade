@@ -107,13 +107,14 @@ writeFileSync(join(out, "CHECKLIST.md"), `# Reddit 发布检查清单
 4. [ ] 真机：滑动/拖拽手势、声音、刷新后存档还在
 5. [ ] 删除模板演示 /api 路由（合并脚本会提醒）
 6. [ ] 后台填图标 icon-512.png + LISTING.md 的描述
-7. [ ] 提交审核（devvit upload / 后台 Publish）
+7. [ ] 项目根目录 README.md 已由合并脚本写入（审核要求）
+8. [ ] 提交审核：npx devvit publish
 `);
 
 /* ---------- game bundle + integration files ---------- */
 execSync("npm run build:reddit", { cwd: root, stdio: "inherit" });
 cpSync(join(root, "dist-reddit"), join(out, "build"), { recursive: true });
-for (const f of ["merge-into-devvit.mjs", "server-routes.ts", "README.md"]) {
+for (const f of ["merge-into-devvit.mjs", "server-routes.ts", "README.md", "APP_README.md"]) {
   cpSync(join(root, "platforms/reddit", f), join(out, f));
 }
 
@@ -126,4 +127,4 @@ try {
 } catch {
   console.log(`\nPackaged folder: ${out} (zip command unavailable, folder only)`);
 }
-console.log("Contents: icon.svg, icon-512.png, listing.json, LISTING.md, CHECKLIST.md, build/, merge-into-devvit.mjs, server-routes.ts, README.md");
+console.log("Contents: icon.svg, icon-512.png, listing.json, LISTING.md, CHECKLIST.md, build/, merge-into-devvit.mjs, server-routes.ts, README.md, APP_README.md");
