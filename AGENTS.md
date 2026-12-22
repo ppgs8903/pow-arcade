@@ -8,14 +8,14 @@
 - **POW! ARCADE（砰砰街机）是一个小游戏集合**，不是单游戏项目。
   网站宣传集合，POW! FRUIT 是首发主打游戏，后续会加更多游戏。
 - 每个游戏必须能**单独打包、单独部署**到 Web、Reddit（Devvit）、
-  YouTube Playables 等社区平台；集合站只是其中一个分发渠道。
+  YouTube Playables、CrazyGames、Poki、Playgama、GamePix、GameMonetize 等平台；集合站只是其中一个分发渠道。
 
 ## 目录约定
 
 ```
 apps/web/            集合站（TanStack Start 预渲染，GitHub Pages）
 games/<slug>/        每个游戏一个自包含包（引擎/组件/i18n/素材/平台 kit）
-packages/platform/   共享 PlatformAdapter + web/reddit/youtube 适配器
+packages/platform/   共享 PlatformAdapter + 8 个适配器（web/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize）
 docs/                集合级文档
 ```
 
@@ -25,19 +25,19 @@ docs/                集合级文档
   `collectionGames` 注册 + 根命令别名。见 docs/adding-a-game.md。
 - 游戏包内部结构保持一致：`src/game/`（引擎/渲染/音频/难度）、
   `src/components/`、`src/locales/`、`src/i18n.ts`、`game.html`、
-  `vite.config.ts`（web/reddit/youtube 三 mode）、`platforms/`（各平台 kit）、
+  `vite.config.ts`（每平台一个 mode，门户 SDK 只在自己 mode 注入）、`platforms/`（各平台 kit）、
   `docs/assets/`（截图/宣传视频）、`scripts/`。
 
 ## 平台隔离规则（硬性）
 
 - 平台选择靠 `.env.<platform>` 的 `VITE_PLATFORM`，适配器动态 import，
   每个包只含自己平台的代码和 key。平台专属 key 只写在对应 `.env.*`
-  且只被对应适配器引用（如 `VITE_REDDIT_API_BASE`、`VITE_YT_REWARD_SHIELD_ID`）。
+  且只被对应适配器引用（如 `VITE_REDDIT_API_BASE`、`VITE_YT_REWARD_SHIELD_ID`、`VITE_GAMEMONETIZE_GAME_ID`）。
 - `VITE_*` 变量会打进客户端，**永远不要放真密钥**。
 - 游戏逻辑只依赖 `PlatformAdapter` 接口（`@pow-arcade/platform`），
   不直接调任何平台 SDK。存档 key 由游戏传入 `createPlatform({ saveKey })`。
 - 集合站 `apps/web/.env` 必须有 `VITE_PLATFORM=web`，否则 web 产物会混入
-  reddit/youtube 适配器代码。
+  其他平台适配器代码。
 
 ## i18n
 
@@ -79,23 +79,23 @@ docs/                集合级文档
 ## 常用命令
 
 根目录：`npm install` 后 `dev:web` / `build:web` /
-`build:game:pow-fruit[:web|:reddit|:youtube|:single]` /
+`build:game:pow-fruit[:web|:reddit|:youtube|:crazygames|:poki|:playgama|:gamepix|:gamemonetize|:single]` /
 `package:game:pow-fruit:reddit` / `media:promo` / `media:og` / `typecheck`。
 完整表见根 README。
 
 ## 验证清单（交付前必跑）
 
-1. `npm run build:web` 预渲染 `/`、`/games`、`/faq`、`/how-to-play` 成功，
+1. `npm run build:web` 预渲染 `/`、`/games`、`/pow-fruit`、`/platforms`、`/faq`、`/how-to-play` 成功，
    产物含集合品牌、meta、JSON-LD。
-2. 隔离 grep：`grep -ri "reddit\|youtube\|ytgame\|devvit" apps/web/dist/client`
-   必须 0 命中；reddit/youtube 包互不含对方字符串。
-3. 游戏四种打包（web/single/reddit/youtube）都成功。
+2. 隔离 grep：`grep -ri "reddit\|youtube\|ytgame\|devvit\|crazygames\|poki\|playgama\|gamepix\|gamemonetize" apps/web/dist/client`
+   必须 0 命中（官网指向 r/pow_fruit_dev 社区的普通外链除外，那不是 SDK 代码）；每个平台包只含自己平台的 SDK 字符串。
+3. 游戏各平台打包（web/single/reddit/youtube/crazygames/poki/playgama/gamepix/gamemonetize）都成功。
 4. `npm run typecheck` 通过。
 5. 改了素材就亲眼看图/抽帧确认圆脸和真实玩法。
 
 ## 不要做的事
 
-- 不经用户账号不推 GitHub、不发 Reddit/YouTube、不提交审核；
+- 不经用户账号不推 GitHub、不发任何平台、不提交审核；
   平台账号操作（Devvit 创建、Playables 申请）只能用户本地做，
   你只准备包和脚本，并说明步骤。
 - 不重复、不外传一次性凭证（如 Devvit 创建命令里的 token）。

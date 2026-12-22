@@ -10,8 +10,11 @@ export function HeroCarousel() {
   const paused = useRef(false);
 
   useEffect(() => {
+    // Respect reduced-motion: no auto-advance for those users.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      if (!paused.current) setActive((i) => (i + 1) % SLIDE_COUNT);
+      if (!paused.current && !document.hidden)
+        setActive((i) => (i + 1) % SLIDE_COUNT);
     }, 5500);
     return () => window.clearInterval(timer);
   }, []);
@@ -30,6 +33,8 @@ export function HeroCarousel() {
         aria-label="Featured Arcade Games"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
+        onFocus={() => (paused.current = true)}
+        onBlur={() => (paused.current = false)}
         className="comic-shadow-lg relative overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest"
       >
         <div>
@@ -80,7 +85,10 @@ export function HeroCarousel() {
               <div className="comic-shadow rounded-xl border-2 border-ink bg-surface-lowest p-gutter-sm">
                 <div className="aspect-[4/3] overflow-hidden rounded-lg border-2 border-ink bg-surface-container lg:aspect-[5/4]">
                   <img
-                    src={href("screenshot-gameplay.png")}
+                    src={href("screenshot-gameplay.webp")}
+                    width={720}
+                    height={540}
+                    fetchPriority="high"
                     alt="POW! FRUIT gameplay showing FEVER x2 mode, cat boxer mascot punching fruit circles, and cheering crowd"
                     className="h-full w-full object-cover object-center"
                   />
@@ -165,20 +173,25 @@ export function HeroCarousel() {
 
         {/* Controls bar */}
         <div className="flex items-center justify-between gap-gutter-md border-t-2 border-ink bg-surface-low px-gutter-lg py-gutter-sm">
-          <div className="flex items-center gap-gutter-sm" role="tablist" aria-label="Choose featured slide">
+          <div className="flex items-center gap-gutter-sm" role="group" aria-label="Choose featured slide">
             {[0, 1, 2].map((i) => (
               <button
                 key={i}
                 type="button"
                 aria-label={`Slide ${i + 1}`}
-                aria-selected={active === i}
+                aria-pressed={active === i}
                 onClick={() => show(i)}
-                className={
-                  active === i
-                    ? "h-3 w-8 rounded-full border-2 border-ink bg-primary transition-colors"
-                    : "h-3 w-3 rounded-full border-2 border-ink bg-surface-lowest transition-colors"
-                }
-              />
+                className="flex h-11 min-w-11 items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={
+                    active === i
+                      ? "h-3 w-8 rounded-full border-2 border-ink bg-primary transition-colors"
+                      : "h-3 w-3 rounded-full border-2 border-ink bg-surface-lowest transition-colors"
+                  }
+                />
+              </button>
             ))}
           </div>
           <div className="flex items-center gap-gutter-sm">
@@ -186,7 +199,7 @@ export function HeroCarousel() {
               type="button"
               aria-label="Previous slide"
               onClick={() => show(active - 1)}
-              className="comic-shadow-sm inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-container"
+              className="comic-shadow-sm inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-container"
             >
               <IconChevronLeft className="text-title-md" />
             </button>
@@ -194,7 +207,7 @@ export function HeroCarousel() {
               type="button"
               aria-label="Next slide"
               onClick={() => show(active + 1)}
-              className="comic-shadow-sm inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-container"
+              className="comic-shadow-sm inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-container"
             >
               <IconChevronRight className="text-title-md" />
             </button>

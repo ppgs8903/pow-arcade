@@ -3,10 +3,12 @@ import { href } from "../site";
 import { IconClose, IconMenu, IconPlay } from "./Icons";
 
 const links = [
-  { label: "Featured", href: href("/") + "#hero-carousel" },
-  { label: "Play Stage", href: href("/") + "#play-stage" },
   { label: "Games", href: href("games") },
-  { label: "Guide & FAQ", href: href("/") + "#guide" },
+  { label: "POW! FRUIT", href: href("pow-fruit") },
+  { label: "How to Play", href: href("how-to-play") },
+  { label: "Platforms", href: href("platforms") },
+  { label: "FAQ", href: href("faq") },
+  { label: "Blog", href: href("blog") },
 ];
 
 export function Header() {
@@ -61,7 +63,7 @@ export function Header() {
             aria-label="Toggle navigation menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface"
           >
             {open ? <IconClose className="text-title-md" /> : <IconMenu className="text-title-md" />}
           </button>

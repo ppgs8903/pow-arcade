@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.4.0",
   "type": "module",
-  "description": "POW! FRUIT \u2014 punch-the-fruit arcade mini game. Standalone builds for web, Reddit (Devvit) and YouTube Playables.",
+  "description": "POW! FRUIT — punch-the-fruit arcade mini game. Standalone builds for web, Reddit (Devvit), YouTube Playables, CrazyGames, Poki, Playgama, GamePix and GameMonetize.",
   "license": "UNLICENSED",
   "main": "./src/GameApp.tsx",
   "exports": {
@@ -22,7 +22,14 @@
     "i18n:extract": "i18next-cli extract",
     "i18n:status": "i18next-cli status",
     "media:promo": "esbuild scripts/record-promo.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.record-promo.bundle.mjs && node scripts/.record-promo.bundle.mjs",
-    "media:og": "esbuild scripts/make-og.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-og.bundle.mjs && node scripts/.make-og.bundle.mjs"
+    "media:og": "esbuild scripts/make-og.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-og.bundle.mjs && node scripts/.make-og.bundle.mjs",
+    "build:crazygames": "vite build --config vite.config.ts --mode crazygames && node -e \"require('fs').renameSync('dist-crazygames/game.html','dist-crazygames/index.html')\"",
+    "build:poki": "vite build --config vite.config.ts --mode poki && node -e \"require('fs').renameSync('dist-poki/game.html','dist-poki/index.html')\"",
+    "build:playgama": "vite build --config vite.config.ts --mode playgama && node -e \"require('fs').renameSync('dist-playgama/game.html','dist-playgama/index.html')\"",
+    "build:gamepix": "vite build --config vite.config.ts --mode gamepix && node -e \"require('fs').renameSync('dist-gamepix/game.html','dist-gamepix/index.html')\"",
+    "build:gamemonetize": "vite build --config vite.config.ts --mode gamemonetize && node -e \"require('fs').renameSync('dist-gamemonetize/game.html','dist-gamemonetize/index.html')\"",
+    "media:covers": "esbuild scripts/make-covers.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-covers.bundle.mjs && node scripts/.make-covers.bundle.mjs",
+    "media:reddit-banner": "esbuild scripts/make-reddit-banner.ts --bundle --platform=node --format=esm --external:@napi-rs/canvas --define:import.meta.env='{}' --outfile=scripts/.make-reddit-banner.bundle.mjs && node scripts/.make-reddit-banner.bundle.mjs"
   },
   "dependencies": {
     "i18next": "^27.2.16",

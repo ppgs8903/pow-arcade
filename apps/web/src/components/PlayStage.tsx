@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { gamePageHref } from "../site";
+import { gamePageHref, href } from "../site";
 import { IconExternal, IconFullscreen, IconLightbulb, IconRefresh } from "./Icons";
 
 export function PlayStage() {
@@ -8,6 +8,20 @@ export function PlayStage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [lastPlayed, setLastPlayed] = useState("POW! FRUIT");
   const shellRef = useRef<HTMLDivElement>(null);
+  // Defer the game iframe (full game bundle) until the stage nears the
+  // viewport; a real-gameplay poster holds the layout meanwhile (no CLS).
+  const [loadGame, setLoadGame] = useState(false);
+  useEffect(() => {
+    const el = shellRef.current;
+    if (!el || loadGame) return;
+    if (!("IntersectionObserver" in window)) { setLoadGame(true); return; }
+    const io = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) setLoadGame(true); },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [loadGame]);
 
   useEffect(() => {
     try {
@@ -33,9 +47,9 @@ export function PlayStage() {
       : "relative mx-auto aspect-[16/9] max-h-[680px] w-full max-w-4xl overflow-hidden rounded-xl border-2 border-ink bg-surface-lowest comic-shadow";
 
   const tabOn =
-    "rounded-full bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary";
+    "min-h-11 rounded-full bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary";
   const tabOff =
-    "rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface";
+    "min-h-11 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface";
 
   return (
     <section
@@ -76,10 +90,10 @@ export function PlayStage() {
               aria-label="Game viewport aspect"
               className="inline-flex items-center gap-gutter-xs rounded-full border-2 border-ink bg-surface-high p-gutter-xs"
             >
-              <button type="button" onClick={() => setAspect("mobile")} className={aspect === "mobile" ? tabOn : tabOff}>
+              <button type="button" aria-pressed={aspect === "mobile"} onClick={() => setAspect("mobile")} className={aspect === "mobile" ? tabOn : tabOff}>
                 9:16 Phone
               </button>
-              <button type="button" onClick={() => setAspect("wide")} className={aspect === "wide" ? tabOn : tabOff}>
+              <button type="button" aria-pressed={aspect === "wide"} onClick={() => setAspect("wide")} className={aspect === "wide" ? tabOn : tabOff}>
                 16:9 Wide
               </button>
             </div>
@@ -88,7 +102,7 @@ export function PlayStage() {
               type="button"
               aria-pressed={theater}
               onClick={() => setTheater((v) => !v)}
-              className="inline-flex items-center gap-gutter-xs rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface hover:bg-surface-low"
+              className="inline-flex min-h-11 items-center gap-gutter-xs rounded-full border-2 border-ink bg-surface-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface hover:bg-surface-low"
             >
               <IconLightbulb className="text-label-md" />
               <span className="hidden sm:inline">Theater</span>
@@ -98,7 +112,7 @@ export function PlayStage() {
               type="button"
               aria-label="Reload game"
               onClick={() => setReloadKey((k) => k + 1)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-low"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-low"
             >
               <IconRefresh className="text-title-md" />
             </button>
@@ -107,7 +121,7 @@ export function PlayStage() {
               type="button"
               aria-label="Fullscreen game"
               onClick={() => shellRef.current?.requestFullscreen?.()}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-low"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface-lowest text-on-surface hover:bg-surface-low"
             >
               <IconFullscreen className="text-title-md" />
             </button>
@@ -118,7 +132,7 @@ export function PlayStage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open game in new tab"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-fever-gold text-ink hover:brightness-105"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-fever-gold text-ink hover:brightness-105"
             >
               <IconExternal className="text-title-md" />
             </a>
@@ -128,15 +142,35 @@ export function PlayStage() {
         {/* Iframe viewport */}
         <div className="halftone-cyan flex justify-center bg-surface-low p-gutter-md lg:p-gutter-lg">
           <div ref={shellRef} id="iframe-shell" className={shellClass}>
-            <iframe
-              key={reloadKey}
-              id="game-iframe"
-              src={gamePageHref}
-              title="POW! FRUIT playable browser game"
-              className="h-full w-full border-0"
-              allow="autoplay; fullscreen"
-              loading="lazy"
-            />
+            {loadGame ? (
+              <iframe
+                key={reloadKey}
+                id="game-iframe"
+                src={gamePageHref}
+                title="POW! FRUIT playable browser game"
+                className="h-full w-full border-0"
+                allow="autoplay; fullscreen"
+                loading="lazy"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setLoadGame(true)}
+                aria-label="Load POW! FRUIT game"
+                className="relative block h-full w-full"
+              >
+                <img
+                  src={href("screenshot-gameplay.webp")}
+                  width={720}
+                  height={540}
+                  alt=""
+                  className="h-full w-full object-cover object-center"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-inverse-surface/85 py-gutter-sm font-label text-label-md text-fever-gold">
+                  Tap to load POW! FRUIT
+                </span>
+              </button>
+            )}
           </div>
         </div>
 

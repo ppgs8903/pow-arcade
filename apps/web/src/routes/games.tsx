@@ -1,23 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Collection } from "../components/Collection";
-import { canonical, collectionJsonLd, href } from "../site";
+import { breadcrumbJsonLd, canonical, collectionJsonLd, href, pageMeta } from "../site";
 
-const title = "Mini Games Collection — POW! ARCADE Free Browser Arcade Games";
+const title = "Mini Games Collection | POW! ARCADE";
 const description =
-  "Browse the POW! ARCADE mini games collection: play POW! FRUIT free in your browser now, with rhythm, puzzle, runner and music memory mini games coming soon. No download, no sign-up.";
+  "Browse the POW! ARCADE collection: play POW! FRUIT free in your browser now, with rhythm, puzzle, runner and music games coming soon.";
 
 export const Route = createFileRoute("/games")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: canonical("/games") },
-    ],
+    meta: pageMeta(title, description, "/games"),
     links: [{ rel: "canonical", href: canonical("/games") }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(collectionJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(breadcrumbJsonLd("Mini games", "/games")) },
     ],
   }),
   component: Games,
@@ -25,7 +20,7 @@ export const Route = createFileRoute("/games")({
 
 function Games() {
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-gutter-md lg:px-gutter-lg">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-gutter-md lg:px-gutter-lg">
       <section className="text-center">
         <h1 className="font-display text-display-md-mobile text-on-surface lg:text-display-md">
           POW! ARCADE mini games
@@ -49,11 +44,12 @@ function Games() {
           teasers, not playable yet.
         </p>
         <p>
-          <a href={href("/")}>Play the featured game</a> ·{" "}
+          <a href={href("pow-fruit")}>POW! FRUIT detail &amp; play</a> ·{" "}
+          <a href={href("platforms")}>Where to play</a> ·{" "}
           <a href={href("how-to-play")}>How to play POW! FRUIT</a> ·{" "}
           <a href={href("faq")}>Collection FAQ</a>
         </p>
       </section>
-    </main>
+    </div>
   );
 }

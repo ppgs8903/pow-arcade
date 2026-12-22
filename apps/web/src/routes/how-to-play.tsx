@@ -1,27 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { canonical, href } from "../site";
+import { breadcrumbJsonLd, canonical, href, pageMeta } from "../site";
 
 const title = "How to Play POW! FRUIT — POW! ARCADE Mini Game Guide";
 const description =
-  "Learn every move in POW! FRUIT, the featured game of the POW! ARCADE mini games collection: tap circles, mash golden fruit, hold to charge, swipe arrows, drag to the star, dodge bombs, trigger FEVER and survive endless mode.";
+  "Learn every POW! FRUIT move: tap, mash, hold, swipe and drag fruit, dodge bombs, trigger FEVER double score and survive endless mode.";
 
 export const Route = createFileRoute("/how-to-play")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: canonical("/how-to-play") },
-    ],
+    meta: pageMeta(title, description, "/how-to-play"),
     links: [{ rel: "canonical", href: canonical("/how-to-play") }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(breadcrumbJsonLd("How to play", "/how-to-play")) },
+    ],
   }),
   component: HowToPlay,
 });
 
 function HowToPlay() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-gutter-md lg:px-gutter-lg">
+    <div className="mx-auto w-full max-w-7xl px-gutter-md lg:px-gutter-lg">
       <section className="site-prose comic-shadow rounded-xl border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-md lg:px-gutter-xl">
         <h1>How to play POW! FRUIT</h1>
         <p className="text-center text-body-lg">
@@ -66,6 +63,6 @@ function HowToPlay() {
           <p><a href={href("/") + "#play-stage"}>Play POW! FRUIT now</a> · <a href={href("games")}>More mini games in the collection</a></p>
         </section>
       </section>
-    </main>
+    </div>
   );
 }

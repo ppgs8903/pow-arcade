@@ -42,6 +42,8 @@ export class GameEngine {
   private firstFrameSent = false;
   private lastSnapshotAt = 0;
   private lastSnapshotJson = "";
+  private lastInterstitialAt = 0;
+  private resultsShown = 0;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -122,6 +124,7 @@ export class GameEngine {
   pause() {
     if (this.state.state === "playing") {
       this.state.state = "paused";
+      this.platform.gameplayStop?.();
       this.audio.suspend();
       this.persistSave();
       this.pushSnapshot(true);
@@ -130,6 +133,7 @@ export class GameEngine {
   resume() {
     if (this.state.state === "paused") {
       this.state.state = "playing";
+      this.platform.gameplayStart?.();
       this.audio.resume();
       this.pushSnapshot(true);
     }
@@ -140,6 +144,17 @@ export class GameEngine {
     return earned;
   }
   async interstitial() { await this.platform.showInterstitialAd(); }
+  /** Portal interstitial at a natural break (level end / game over).
+   *  Skips the first result of a session and caps frequency; portals
+   *  apply their own fill/frequency rules on top. No-op without ads. */
+  private maybeInterstitial() {
+    if (!this.platform.capabilities.ads) return;
+    this.resultsShown++;
+    const nowMs = performance.now();
+    if (this.resultsShown < 2 || nowMs - this.lastInterstitialAt < 75000) return;
+    this.lastInterstitialAt = nowMs;
+    void this.platform.showInterstitialAd();
+  }
 
   private loop = () => {
     if (this.destroyed) return;
@@ -177,7 +192,7 @@ export class GameEngine {
       elapsed: s.state === "playing" || s.state === "paused" ? this.elapsed() : 0,
       slow: s.slow, double: s.double, shield: s.shield,
       save: this.save, result: s.result,
-      platform: this.platform.id, adsSupported: this.platform.capabilities.ads, lang: getLang(),
+      platform: this.platform.id, adsSupported: this.platform.capabilities.rewarded ?? this.platform.capabilities.ads, lang: getLang(),
     };
     const json = JSON.stringify(snap);
     if (!force && json === this.lastSnapshotJson) return;
@@ -204,11 +219,12 @@ export class GameEngine {
     this.spawnTarget("tap",0);this.spawnTarget("tap",2);this.spawnTarget("tap",5);
     this.state.nextSpawn=0.55;
     this.state.state="playing";
+    this.platform.gameplayStart?.();
     this.burstConfetti(14);
     void this.platform.logEvent("LEVEL_STARTED",{level_index:idx});
     this.pushSnapshot(true);
   }
-  goHome(){this.state.state="home";this.state.targets=[];this.pushSnapshot(true);}
+  goHome(){if(this.state.state==="playing"||this.state.state==="paused")this.platform.gameplayStop?.();this.state.state="home";this.state.targets=[];this.pushSnapshot(true);}
   pickKind(){
     // endless: mostly taps — hold/drag are seasoning, not the main course
     const mix=this.state.mode==="endless"
@@ -363,6 +379,7 @@ export class GameEngine {
     if(this.state.score>(this.save.best[this.state.level]||0))this.save.best[this.state.level]=this.state.score;
     this.save.unlocked=Math.max(this.save.unlocked,Math.min(6,this.state.level+2));
     this.persistSave();this.state.state="result";this.audio.sfxClear();this.burstConfetti(44);
+    this.platform.gameplayStop?.();this.maybeInterstitial();
     void this.platform.submitScore(this.state.score);
     void this.platform.logEvent("LEVEL_COMPLETED",{level_index:this.state.level,score:this.state.score});
     this.pushSnapshot(true);
@@ -384,6 +401,7 @@ export class GameEngine {
     if(this.state.result.time>(this.save.endlessBest||0))
       this.save.endlessBest=this.state.result.time;
     this.persistSave();this.state.state="result";this.audio.sfxBoom();
+    this.platform.gameplayStop?.();this.maybeInterstitial();
     void this.platform.submitScore(this.state.peak);
     void this.platform.logEvent("ENDLESS_COMPLETED",{time:this.state.result.time,score:this.state.peak});
     this.pushSnapshot(true);

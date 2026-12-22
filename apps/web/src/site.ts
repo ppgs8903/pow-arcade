@@ -4,7 +4,7 @@
  *  are derived from it. POW! FRUIT is game #1 in the collection. */
 export const SITE_URL = (
   (import.meta.env.VITE_SITE_URL as string | undefined) ||
-  "https://example.github.io/pow-arcade"
+  "https://ppgs8903.github.io/pow-arcade"
 ).replace(/\/$/, "");
 
 /** Deployed base path (e.g. "/pow-arcade/" on GitHub Pages project sites,
@@ -22,12 +22,36 @@ export const gamePageHref = href("games/pow-fruit/");
 export const SITE_NAME = "POW! ARCADE";
 export const SITE_TAGLINE = "A free mini-game collection for your browser";
 export const SITE_TITLE =
-  "POW! ARCADE — Free Online Mini Games Collection, Play in Your Browser";
+  "POW! ARCADE — Free Mini Games to Play in Your Browser";
 export const SITE_DESCRIPTION =
-  "POW! ARCADE is a free online mini-game collection of bite-size browser arcade games with no download and no sign-up. Play POW! FRUIT now — tap, mash, hold, swipe and drag to punch fruit — with more mini games coming soon.";
+  "Play free mini games in your browser, no download or sign-up. POW! FRUIT is live now: punch fruit, dodge bombs and chase FEVER combos.";
 
+/** Canonical URL; prerendered routes are directories, so non-root paths
+ *  carry a trailing slash to match the served URL (no redirect hop). */
 export const canonical = (path: string) =>
-  SITE_URL + (path === "/" ? "/" : path);
+  SITE_URL + (path === "/" ? "/" : path.replace(/\/?$/, "/"));
+
+export const REDDIT_COMMUNITY_URL = "https://www.reddit.com/r/pow_fruit_dev/";
+
+/** Per-route social meta so sub-pages don't inherit the home title/desc. */
+export const pageMeta = (title: string, description: string, path: string) => [
+  { title },
+  { name: "description", content: description },
+  { property: "og:title", content: title },
+  { property: "og:description", content: description },
+  { property: "og:url", content: canonical(path) },
+  { name: "twitter:title", content: title },
+  { name: "twitter:description", content: description },
+];
+
+export const breadcrumbJsonLd = (name: string, path: string) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: SITE_NAME, item: canonical("/") },
+    { "@type": "ListItem", position: 2, name, item: canonical(path) },
+  ],
+});
 
 export interface CollectionGame {
   slug: string;
@@ -90,6 +114,7 @@ export const websiteJsonLd = {
   url: canonical("/"),
   description: SITE_DESCRIPTION,
   inLanguage: ["en", "zh-CN"],
+  sameAs: [REDDIT_COMMUNITY_URL, "https://github.com/ppgs8903/pow-arcade"],
 };
 
 export const collectionJsonLd = {
@@ -121,7 +146,7 @@ export const gameJsonLd = {
   "@type": "VideoGame",
   name: "POW! FRUIT",
   alternateName: "砰砰果拳",
-  url: canonical("/"),
+  url: canonical("/pow-fruit"),
   image: canonical("/og-image.png"),
   screenshot: canonical("/screenshot-gameplay.png"),
   description:

@@ -67,7 +67,7 @@ export default defineConfig({
         crawlLinks: true,
         // /games/pow-fruit/ is the standalone game build, copied in after
         // the site build by the deploy workflow — not a site route.
-        filter: (page) => !page.path.includes("pow-fruit"),
+        filter: (page) => !page.path.includes("/games/pow-fruit"),
       },
     }),
     viteReact(),

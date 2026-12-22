@@ -3,8 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "POW! ARCADE （砰砰街机） — a mini-game collection. Each game builds standalone for web, Reddit and YouTube; apps/web is the collection site.",
+  "description": "POW! ARCADE （砰砰街机） — a mini-game collection. Each game builds standalone for web, Reddit, YouTube, CrazyGames, Poki, Playgama, GamePix and GameMonetize; apps/web is the collection site.",
   "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "games/*",
+    "packages/*"
+  ],
   "workspaces": ["apps/*", "games/*", "packages/*"],
   "scripts": {
     "dev:web": "npm run dev -w @pow-arcade/web",
@@ -18,6 +23,11 @@
     "package:game:pow-fruit:reddit": "npm run package:reddit -w @pow-arcade/pow-fruit",
     "media:promo": "npm run media:promo -w @pow-arcade/pow-fruit",
     "media:og": "npm run media:og -w @pow-arcade/pow-fruit",
-    "typecheck": "npm run typecheck -w @pow-arcade/web && npm run typecheck -w @pow-arcade/pow-fruit"
+    "typecheck": "npm run typecheck -w @pow-arcade/web && npm run typecheck -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:crazygames": "npm run build:crazygames -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:poki": "npm run build:poki -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:playgama": "npm run build:playgama -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:gamepix": "npm run build:gamepix -w @pow-arcade/pow-fruit",
+    "build:game:pow-fruit:gamemonetize": "npm run build:gamemonetize -w @pow-arcade/pow-fruit"
   }
 }

@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as HowToPlayRouteImport } from './routes/how-to-play'
+import { Route as PlatformsRouteImport } from './routes/platforms'
+import { Route as PowFruitRouteImport } from './routes/pow-fruit'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +38,46 @@ const HowToPlayRoute = HowToPlayRouteImport.update({
   path: '/how-to-play',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformsRoute = PlatformsRouteImport.update({
+  id: '/platforms',
+  path: '/platforms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PowFruitRoute = PowFruitRouteImport.update({
+  id: '/pow-fruit',
+  path: '/pow-fruit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
   '/games': typeof GamesRoute
   '/how-to-play': typeof HowToPlayRoute
+  '/platforms': typeof PlatformsRoute
+  '/pow-fruit': typeof PowFruitRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
   '/games': typeof GamesRoute
   '/how-to-play': typeof HowToPlayRoute
+  '/platforms': typeof PlatformsRoute
+  '/pow-fruit': typeof PowFruitRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +85,42 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/games': typeof GamesRoute
   '/how-to-play': typeof HowToPlayRoute
+  '/platforms': typeof PlatformsRoute
+  '/pow-fruit': typeof PowFruitRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/faq' | '/games' | '/how-to-play'
+  fullPaths:
+    | '/'
+    | '/faq'
+    | '/games'
+    | '/how-to-play'
+    | '/platforms'
+    | '/pow-fruit'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/faq' | '/games' | '/how-to-play'
-  id: '__root__' | '/' | '/faq' | '/games' | '/how-to-play'
+  to:
+    | '/'
+    | '/faq'
+    | '/games'
+    | '/how-to-play'
+    | '/platforms'
+    | '/pow-fruit'
+    | '/blog/$slug'
+    | '/blog'
+  id:
+    | '__root__'
+    | '/'
+    | '/faq'
+    | '/games'
+    | '/how-to-play'
+    | '/platforms'
+    | '/pow-fruit'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +128,10 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   GamesRoute: typeof GamesRoute
   HowToPlayRoute: typeof HowToPlayRoute
+  PlatformsRoute: typeof PlatformsRoute
+  PowFruitRoute: typeof PowFruitRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +164,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowToPlayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/platforms': {
+      id: '/platforms'
+      path: '/platforms'
+      fullPath: '/platforms'
+      preLoaderRoute: typeof PlatformsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pow-fruit': {
+      id: '/pow-fruit'
+      path: '/pow-fruit'
+      fullPath: '/pow-fruit'
+      preLoaderRoute: typeof PowFruitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +200,10 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   GamesRoute: GamesRoute,
   HowToPlayRoute: HowToPlayRoute,
+  PlatformsRoute: PlatformsRoute,
+  PowFruitRoute: PowFruitRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
