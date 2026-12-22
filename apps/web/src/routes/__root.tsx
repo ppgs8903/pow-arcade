@@ -1,13 +1,12 @@
 import {
   HeadContent,
-  Link,
   Outlet,
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import appCss from "@pow-arcade/pow-fruit/styles.css?url";
 import siteCss from "../site.css?url";
+import { Header } from "../components/Header";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, canonical, href } from "../site";
 
 export const Route = createRootRoute({
@@ -40,10 +39,15 @@ export const Route = createRootRoute({
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: canonical("/og-image.png") },
-      { name: "theme-color", content: "#ff2e88" },
+      { name: "theme-color", content: "#b7004f" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Boogaloo&family=Capriola&family=Courier+Prime:wght@700&display=swap",
+      },
       { rel: "stylesheet", href: siteCss },
       { rel: "icon", href: href("icon.svg"), type: "image/svg+xml" },
       { rel: "manifest", href: href("manifest.webmanifest") },
@@ -59,40 +63,21 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
-        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-ink px-4 py-3 font-display text-cream sm:px-5">
-          <Link
-            to="/"
-            className="text-lg font-extrabold tracking-wide text-pow-yellow no-underline sm:text-xl"
-          >
-            POW! ARCADE
-          </Link>
-          <nav
-            aria-label="Site"
-            className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[15px] font-extrabold sm:gap-x-5 sm:text-base"
-          >
-            <Link to="/games" className="text-cream no-underline hover:text-pow-yellow">
-              Games
-            </Link>
-            <Link to="/" className="text-cream no-underline hover:text-pow-yellow">
-              Play featured
-            </Link>
-            <Link to="/how-to-play" className="text-cream no-underline hover:text-pow-yellow">
-              How to play
-            </Link>
-            <Link to="/faq" className="text-cream no-underline hover:text-pow-yellow">
-              FAQ
-            </Link>
-          </nav>
-        </header>
-        {children}
-        <footer className="bg-ink px-4 py-6 text-center font-site text-sm text-cream">
-          <p className="mx-auto max-w-2xl">
-            POW! ARCADE — a free online mini games collection for your
-            browser. Featured game: POW! FRUIT （砰砰果拳）. No download, no
-            sign-up.
-          </p>
-        </footer>
+      <body className="bg-surface font-body text-on-surface antialiased">
+        <div className="flex min-h-screen flex-col">
+          <Header />
+          <main className="flex flex-1 flex-col gap-section pb-section">{children}</main>
+          <footer className="border-t-2 border-ink bg-inverse-surface py-gutter-lg text-inverse-on-surface">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-md lg:px-gutter-lg">
+              <p className="text-balance font-body text-body-md">
+                POW! ARCADE — Free online mini games. Featured: POW! FRUIT (砰砰果拳).
+              </p>
+              <p className="font-label text-label-sm text-fever-gold">
+                Pure HTML · No backend · Instant play
+              </p>
+            </div>
+          </footer>
+        </div>
         <Scripts />
       </body>
     </html>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GamesGrid } from "../components/GamesGrid";
+import { Collection } from "../components/Collection";
 import { canonical, collectionJsonLd, href } from "../site";
 
 const title = "Mini Games Collection — POW! ARCADE Free Browser Arcade Games";
@@ -25,15 +25,21 @@ export const Route = createFileRoute("/games")({
 
 function Games() {
   return (
-    <main className="site-prose mx-auto max-w-[760px] px-4 pb-12 pt-7 font-site text-[16px] leading-[1.65] text-ink sm:px-5 sm:text-[17px]">
-      <h1>POW! ARCADE mini games</h1>
-      <p className="text-center text-[17px] sm:text-[19px]">
-        A growing collection of free online mini games for your browser — no
-        download, no sign-up, short sessions on phone or desktop. POW! FRUIT
-        is playable now; the rest of the collection is in the oven.
-      </p>
-      <GamesGrid playHref={href("/") + "#play"} />
-      <section>
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-gutter-md lg:px-gutter-lg">
+      <section className="text-center">
+        <h1 className="font-display text-display-md-mobile text-on-surface lg:text-display-md">
+          POW! ARCADE mini games
+        </h1>
+        <p className="mx-auto max-w-2xl font-body text-body-lg text-on-surface-variant">
+          A growing collection of free online mini games for your browser — no
+          download, no sign-up, short sessions on phone or desktop. POW! FRUIT
+          is playable now; the rest of the collection is in the oven.
+        </p>
+      </section>
+
+      <Collection headingLevel="h2" heading="The Collection" playHref={href("/") + "#play-stage"} />
+
+      <section className="site-prose comic-shadow rounded-xl border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-md lg:px-gutter-xl">
         <h2>How the collection grows</h2>
         <p>
           Every POW! ARCADE title is a self-contained mini game built on the

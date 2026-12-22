@@ -1,5 +1,5 @@
-/* Site chrome for the collection pages (game styles live in
-   @pow-arcade/pow-fruit/styles.css). Tailwind v4: theme + utilities only,
+/* POW! ARCADE site chrome (collection pages). Game styles live in
+   @pow-arcade/pow-fruit/styles.css. Tailwind v4: theme + utilities only,
    intentionally UNLAYERED and without preflight — the game's stylesheet has
    an unlayered `* { margin:0; padding:0 }` reset, and unlayered rules beat
    anything inside @layer, so layered utilities would be ignored. */
@@ -7,47 +7,163 @@
 @import "tailwindcss/utilities.css";
 
 @theme {
-  --font-site: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
-  --color-ink: #191423;
-  --color-cream: #fff3d6;
-  --color-pow-pink: #ff2e88;
-  --color-pow-yellow: #ffd23f;
-  --color-pow-purple: #7b5cff;
+  /* Fonts (loaded in __root.tsx from Google Fonts, with system fallbacks). */
+  --font-display: "Boogaloo", "Arial Rounded MT Bold", "PingFang SC", sans-serif;
+  --font-headline: "Boogaloo", "Arial Rounded MT Bold", "PingFang SC", sans-serif;
+  --font-title: "Capriola", "PingFang SC", system-ui, sans-serif;
+  --font-body: "Capriola", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-label: "Capriola", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Courier Prime", ui-monospace, monospace;
+
+  /* Palette */
+  --color-ink: #181424;
+  --color-punch-pink: #ff2d78;
+  --color-arcade-violet: #6347ff;
+  --color-fever-gold: #ffc82c;
+  --color-sky-cyan: #18c8e8;
+  --color-success: #16a34a;
+
+  --color-primary: #b7004f;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ffd9df;
+  --color-on-primary-container: #3f0017;
+  --color-secondary: #4a24e7;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e4dfff;
+  --color-on-secondary-container: #170065;
+
+  --color-surface: #fdf3d7;
+  --color-surface-dim: #efe0b6;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #fff8e7;
+  --color-surface-container: #f7e8c3;
+  --color-surface-high: #efe0b6;
+  --color-surface-highest: #e5d3a3;
+  --color-on-surface: #181424;
+  --color-on-surface-variant: #494456;
+
+  --color-inverse-surface: #181424;
+  --color-inverse-on-surface: #fdf3d7;
+
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+
+  /* Spacing scale from the design system */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Type scale */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 60px;
+  --text-display-lg--letter-spacing: 0.5px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-md: 40px;
+  --text-display-md--line-height: 44px;
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 22px;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
 }
 
-/* Prose rhythm for the prerendered content pages (responsive heading size). */
+/* Base defaults for the site chrome. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+
+/* Comic-style shadows + halftone backgrounds from the design system. */
+@utility comic-shadow { box-shadow: 4px 4px 0 #181424; }
+@utility comic-shadow-lg { box-shadow: 6px 6px 0 #181424; }
+@utility comic-shadow-sm { box-shadow: 0 3px 0 #181424; }
+@utility comic-shadow-btn {
+  box-shadow: 0 4px 0 #181424;
+  &:active { box-shadow: 0 2px 0 #181424; transform: translateY(2px); }
+}
+@utility halftone-pink {
+  background-image: radial-gradient(rgba(255, 45, 120, 0.16) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+@utility halftone-cyan {
+  background-image: radial-gradient(rgba(24, 200, 232, 0.18) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+@utility halftone-gold {
+  background-image: radial-gradient(rgba(255, 200, 44, 0.25) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+/* Prose rhythm for the prerendered guide/FAQ/collection pages. */
 .site-prose h1 {
   margin: 0.5rem 0 1rem;
-  font-size: clamp(1.65rem, 6vw, 2.125rem);
-  line-height: 1.2;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 400;
   text-align: center;
 }
-.site-prose h2 { margin-top: 2.25rem; font-size: 1.4rem; font-weight: 800; }
-.site-prose h3 { margin-top: 1.25rem; font-size: 1.12rem; font-weight: 700; }
+.site-prose h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  font-weight: 400;
+}
+.site-prose h3 {
+  margin-top: 1.1rem;
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 400;
+}
 .site-prose p { margin: 0.75rem 0; }
 .site-prose ul { margin: 0.75rem 0; padding-left: 1.35rem; list-style: disc; }
 .site-prose li { margin: 0.35rem 0; }
 .site-prose a {
-  font-weight: 700;
+  font-weight: 400;
+  color: var(--color-primary);
   text-decoration: underline;
-  text-decoration-color: var(--color-pow-purple);
   text-underline-offset: 2px;
 }
 
-.cta-play {
-  @apply inline-block rounded-full border-[3px] border-ink bg-pow-pink px-4 py-2.5 text-[15px] font-black text-white no-underline shadow-[4px_4px_0_#191423] sm:px-5 sm:text-base;
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-ink bg-primary px-gutter-xl py-gutter-sm font-label text-label-lg text-on-primary comic-shadow-btn whitespace-nowrap hover:brightness-110;
 }
-.cta-play-big { @apply px-5 py-3 text-base sm:px-6 sm:text-lg; }
-.cta-ghost {
-  @apply inline-block rounded-full border-[3px] border-ink bg-cream px-4 py-2.5 text-[15px] font-extrabold text-ink no-underline sm:px-5 sm:text-base;
-}
-.game-card {
-  @apply rounded-[18px] border-[3px] border-ink bg-white px-4 py-4 shadow-[5px_6px_0_rgba(25,20,35,.2)] sm:px-[18px];
-}
-.game-card-featured { @apply bg-cream; }
-.game-card-soon { @apply bg-[#f6f2ff] opacity-80; }
-.soon-badge {
-  @apply inline-block rounded-full border-2 border-dashed border-pow-purple px-3.5 py-1.5 text-sm font-black text-pow-purple;
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-gutter-xs rounded-full border-2 border-ink bg-surface-lowest px-gutter-lg py-gutter-sm font-label text-label-lg text-on-surface comic-shadow-btn whitespace-nowrap hover:bg-surface-low;
 }
